@@ -1,24 +1,16 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { DM_Sans, Playfair_Display } from 'next/font/google';
+import { Be_Vietnam_Pro } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingContact from '@/components/FloatingContact';
 import { LanguageProvider } from '@/lib/i18n';
 
-const dmSans = DM_Sans({
-  weight: ['400', '500', '700'],
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const playfair = Playfair_Display({
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
+const beVietnamPro = Be_Vietnam_Pro({
+  weight: ['400', '500', '600', '700', '800'],
   subsets: ['latin', 'vietnamese'],
-  variable: '--font-serif',
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -38,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${dmSans.variable} ${playfair.variable}`}>
+    <html lang="vi" className={beVietnamPro.variable}>
       <body>
         <LanguageProvider>
           <Suspense fallback={null}>

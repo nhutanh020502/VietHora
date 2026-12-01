@@ -1,15 +1,15 @@
 :root {
-  --navy: #102b4e;
-  --navy-deep: #0b2039;
-  --navy-footer: #091d34;
-  --navy2: #173b63;
-  --gold: #c8a45d;
-  --gold-hover: #dfc17f;
-  --cream: #f7f5ef;
-  --ink: #202a35;
-  --muted: #6c7782;
+  --navy: #142c4c;
+  --navy-deep: #0e2038;
+  --navy-footer: #0c1b30;
+  --navy2: #1d3c66;
+  --gold: #b8944f;
+  --gold-hover: #cfa95e;
+  --cream: #f5f3ee;
+  --ink: #111c2d;
+  --muted: #475569;
   --white: #ffffff;
-  --border: #e5e0d5;
+  --border: #e2ddd0;
 
   /* Compatibility aliases */
   --primary: var(--navy);
@@ -19,8 +19,8 @@
   --bg-surface: var(--white);
   --text-main: var(--ink);
   --text-muted: var(--muted);
-  --font-ui: var(--font-sans), 'DM Sans', Arial, sans-serif;
-  --font-display: var(--font-serif), 'Playfair Display', Georgia, serif;
+  --font-ui: var(--font-sans), 'Be Vietnam Pro', Arial, sans-serif;
+  --font-display: var(--font-sans), 'Be Vietnam Pro', Arial, sans-serif;
 }
 
 * {
@@ -69,8 +69,8 @@ a {
 }
 
 .vh-brand-bar {
-  background: var(--white);
-  border-bottom: 1px solid #ece7dc;
+  background: #ffffff;
+  border-bottom: 1px solid #e8e3d8;
 }
 
 .vh-brand-bar-inner {
@@ -126,7 +126,7 @@ a {
 }
 
 .vh-nav-strip {
-  background: linear-gradient(90deg, #0b2039 0%, #102b4e 50%, #173b63 100%);
+  background: linear-gradient(90deg, #11243d 0%, #162d4c 50%, #1f3c63 100%);
   border-bottom: 2px solid var(--gold);
 }
 
@@ -251,8 +251,8 @@ a {
 }
 
 .vh-btn-gold {
-  background: linear-gradient(135deg, #d4b16a 0%, #c8a45d 100%);
-  color: #102b4e;
+  background: linear-gradient(135deg, #c2a15e 0%, #b3904c 100%);
+  color: #ffffff;
   padding: 10px 20px;
   border-radius: 999px;
   font-size: 12px;
@@ -265,15 +265,15 @@ a {
   gap: 8px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(200, 164, 93, 0.3);
+  box-shadow: 0 4px 12px rgba(179, 144, 76, 0.24);
   transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   white-space: nowrap;
 }
 
 .vh-btn-gold:hover {
-  background: linear-gradient(135deg, #dfc17f 0%, #cfa962 100%);
+  background: linear-gradient(135deg, #ccac6c 0%, #bd9a57 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(200, 164, 93, 0.4);
+  box-shadow: 0 6px 16px rgba(179, 144, 76, 0.32);
 }
 
 .vh-btn-navy-outline {
@@ -601,16 +601,17 @@ a {
 
 .vh-section-title {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 600;
+  font-size: clamp(25px, 2.8vw, 34px);
+  font-weight: 800;
   color: var(--navy);
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 .vh-section-title em {
-  color: var(--gold);
-  font-style: italic;
+  color: #9e7b38;
+  font-style: normal;
 }
 
 .vh-slider-nav {
@@ -1208,19 +1209,19 @@ a {
 }
 
 .vh-fab-messenger {
-  background: linear-gradient(135deg, #0099ff 0%, #006aff 100%);
+  background: linear-gradient(135deg, #3381cc 0%, #2468ab 100%);
 }
 
 .vh-fab-zalo {
-  background: linear-gradient(135deg, #007bff 0%, #0056d6 100%);
+  background: linear-gradient(135deg, #2b70ba 0%, #1e5999 100%);
 }
 
 .vh-fab-phone {
-  background: linear-gradient(135deg, #0a7d66 0%, #065f4d 100%);
+  background: linear-gradient(135deg, #237565 0%, #19594d 100%);
 }
 
 .vh-fab-top {
-  background: linear-gradient(135deg, #102b4e 0%, #0b2039 100%);
+  background: linear-gradient(135deg, #162d4c 0%, #11243d 100%);
   border: 1.5px solid var(--gold);
   width: 44px;
   height: 44px;
@@ -1234,20 +1235,20 @@ a {
   inset: -6px;
   border-radius: 50%;
   border: 2px solid currentColor;
-  opacity: 0.35;
-  animation: vhPulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  opacity: 0.22;
+  animation: vhPulseRing 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
   pointer-events: none;
 }
 
 .vh-fab-messenger::before {
-  border-color: #0084ff;
+  border-color: #3381cc;
 }
 .vh-fab-zalo::before {
-  border-color: #0068ff;
+  border-color: #2b70ba;
   animation-delay: 0.4s;
 }
 .vh-fab-phone::before {
-  border-color: #0a7d66;
+  border-color: #237565;
   animation-delay: 0.8s;
 }
 

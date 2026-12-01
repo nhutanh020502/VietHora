@@ -1,7 +1,7 @@
 export default function WaveBackdrop({ variant = 'blue' }: { variant?: 'blue' | 'gold' }) {
-  const c1 = variant === 'blue' ? 'rgba(56, 189, 248, 0.16)' : 'rgba(200, 164, 93, 0.14)';
-  const c2 = variant === 'blue' ? 'rgba(14, 165, 233, 0.12)' : 'rgba(16, 43, 78, 0.08)';
-  const c3 = variant === 'blue' ? 'rgba(200, 164, 93, 0.11)' : 'rgba(56, 189, 248, 0.12)';
+  const c1 = variant === 'blue' ? 'rgba(115, 168, 212, 0.12)' : 'rgba(184, 150, 82, 0.1)';
+  const c2 = variant === 'blue' ? 'rgba(85, 142, 192, 0.09)' : 'rgba(22, 45, 76, 0.06)';
+  const c3 = variant === 'blue' ? 'rgba(184, 150, 82, 0.08)' : 'rgba(115, 168, 212, 0.09)';
 
   return (
     <div
