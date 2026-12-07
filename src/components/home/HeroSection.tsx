@@ -1,13 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { TOURS, getLocalizedTour } from '@/data/tours';
 import { useLanguage } from '@/lib/i18n';
 
 export default function HeroSection() {
   const router = useRouter();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [searchFocused, setSearchFocused] = useState(false);
 
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('');
@@ -28,25 +31,67 @@ export default function HeroSection() {
     router.push(`/tim-kiem${params.toString() ? `?${params.toString()}` : ''}`);
   };
 
+  const instantMatches = useMemo(() => {
+    const keyword = q.trim().toLowerCase();
+    if (!keyword) return [];
+    return TOURS.filter(
+      (tour) =>
+        tour.title.toLowerCase().includes(keyword) ||
+        (tour.titleEn && tour.titleEn.toLowerCase().includes(keyword)) ||
+        tour.destination.toLowerCase().includes(keyword) ||
+        tour.startPoint.toLowerCase().includes(keyword)
+    )
+      .slice(0, 5)
+      .map((tour) => getLocalizedTour(tour, lang));
+  }, [q, lang]);
+
+  const quickChips = [
+    { label: t('🏔️ Hà Giang – Sapa', '🏔️ Ha Giang – Sapa'), href: '/tim-kiem?q=H%C3%A0+Giang' },
+    { label: t('🏝️ Phú Quốc', '🏝️ Phu Quoc'), href: '/tim-kiem?q=Ph%C3%BA+Qu%E1%BB%91c' },
+    { label: t('🏮 Đà Nẵng – Hội An', '🏮 Da Nang – Hoi An'), href: '/tim-kiem?q=%C4%90%C3%A0+N%E1%BA%B5ng' },
+    { label: t('🌲 Đà Lạt', '🌲 Da Lat'), href: '/tim-kiem?q=%C4%90%C3%A0+L%E1%BA%A1t' },
+    { label: t('💸 Dưới 5 triệu', '💸 Under 5M VND'), href: '/tim-kiem?price_range=under_5m' },
+  ];
+
   return (
-    <section className="vh-hero-banner-section">
-      {/* Full-width uncropped official cover banner */}
-      <div style={{ width: '100%', background: '#0b2039' }}>
-        <img
-          src="/assets/img/viehora-banner.jpg"
-          alt="VIEHORA TRAVEL — Chuyên phục vụ các tour du lịch nội địa"
+    <section
+      className="vh-hero-banner-section"
+      style={{
+        position: 'relative',
+        background: 'linear-gradient(180deg, #eef6ff 0%, #f8fafc 72%, var(--cream) 100%)',
+        paddingTop: '20px',
+        paddingBottom: '12px',
+      }}
+    >
+      {/* Clean Official Namecard Banner on Airy Light Background */}
+      <div className="container">
+        <div
           style={{
-            width: '100%',
-            height: 'auto',
-            display: 'block',
+            maxWidth: '1240px',
+            margin: '0 auto',
+            borderRadius: '20px',
+            overflow: 'hidden',
+            boxShadow: '0 20px 48px rgba(20, 44, 76, 0.12)',
+            border: '1px solid #e2e8f0',
+            background: '#ffffff',
           }}
-        />
+        >
+          <img
+            src="/assets/img/viehora-banner.jpg"
+            alt="VIEHORA TRAVEL — Chuyên phục vụ các tour du lịch nội địa"
+            style={{
+              width: '100%',
+              height: 'auto',
+              display: 'block',
+            }}
+          />
+        </div>
       </div>
 
-      {/* Search & Filter Bar placed cleanly below the banner */}
-      <div className="container" style={{ marginTop: '-28px', position: 'relative', zIndex: 20, marginBottom: '28px' }}>
+      {/* Search & Filter Bar cleanly separated below the banner */}
+      <div className="container" style={{ marginTop: '18px', position: 'relative', zIndex: 20, marginBottom: '4px' }}>
         <form role="search" className="vh-search-card" style={{ margin: '0 auto' }} onSubmit={handleSearch}>
-          <div className="vh-search-row">
+          <div className="vh-search-row" style={{ position: 'relative' }}>
             <input
               type="search"
               className="vh-search-input"
@@ -56,6 +101,8 @@ export default function HeroSection() {
                 'Where in Vietnam would you like to go? (Ha Giang, Da Nang, Phu Quoc, Da Lat...)'
               )}
               value={q}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
               onChange={(e) => setQ(e.target.value)}
             />
             <button
@@ -68,6 +115,89 @@ export default function HeroSection() {
             <button type="submit" className="vh-btn-gold">
               {t('Tìm Kiếm Tour', 'Search Tours')}
             </button>
+
+            {searchFocused && instantMatches.length > 0 && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 8px)',
+                  left: 0,
+                  right: 0,
+                  background: '#ffffff',
+                  border: '1px solid var(--border)',
+                  borderRadius: '14px',
+                  boxShadow: '0 22px 48px rgba(14, 32, 56, 0.18)',
+                  padding: '8px',
+                  zIndex: 50,
+                  textAlign: 'left',
+                }}
+              >
+                {instantMatches.map((tour) => (
+                  <Link
+                    key={tour.slug}
+                    href={`/tour/${tour.slug}`}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      padding: '8px 10px',
+                      borderRadius: '10px',
+                      transition: 'background 0.15s ease',
+                    }}
+                  >
+                    <img
+                      src={tour.image}
+                      alt={tour.title}
+                      style={{ width: '48px', height: '38px', objectFit: 'cover', borderRadius: '6px', flexShrink: 0 }}
+                    />
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div
+                        style={{
+                          fontSize: '13px',
+                          fontWeight: 700,
+                          color: 'var(--navy)',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {tour.title}
+                      </div>
+                      <div style={{ fontSize: '11.5px', color: 'var(--muted)' }}>
+                        {tour.duration} · {tour.startPoint}
+                      </div>
+                    </div>
+                    <div style={{ fontSize: '13px', fontWeight: 800, color: '#b45309', whiteSpace: 'nowrap' }}>
+                      {tour.priceNew}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px', alignItems: 'center' }}>
+            <span style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--muted)', marginRight: '2px' }}>
+              {t('Gợi ý nhanh:', 'Quick picks:')}
+            </span>
+            {quickChips.map((chip) => (
+              <Link
+                key={chip.href}
+                href={chip.href}
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  color: 'var(--navy)',
+                  background: 'rgba(20, 44, 76, 0.06)',
+                  border: '1px solid rgba(20, 44, 76, 0.1)',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                {chip.label}
+              </Link>
+            ))}
           </div>
 
           {showAdvanced && (

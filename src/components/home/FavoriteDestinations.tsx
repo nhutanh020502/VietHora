@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { FAVORITE_DESTINATIONS } from '@/data/content';
 import { useLanguage } from '@/lib/i18n';
 
@@ -25,18 +26,26 @@ export default function FavoriteDestinations() {
       </div>
 
       <div className="fav-dest-grid">
-        {FAVORITE_DESTINATIONS.map((dest) => (
-          <Link
+        {FAVORITE_DESTINATIONS.map((dest, idx) => (
+          <motion.div
             key={dest.slug}
-            href={`/tim-kiem?q=${encodeURIComponent(dest.name)}`}
-            className="fav-dest-card"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: idx * 0.08 }}
+            whileHover={{ y: -6 }}
           >
-            <div className="fav-dest-oval-wrap">
-              <img src={dest.img} alt={dest.name} width={192} height={340} loading="lazy" />
-            </div>
-            <div className="fav-dest-name-below">{dest.name}</div>
-            <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>{dest.subtitle}</div>
-          </Link>
+            <Link
+              href={`/tim-kiem?q=${encodeURIComponent(dest.name)}`}
+              className="fav-dest-card"
+            >
+              <div className="fav-dest-oval-wrap">
+                <img src={dest.img} alt={dest.name} width={192} height={340} loading="lazy" />
+              </div>
+              <div className="fav-dest-name-below">{dest.name}</div>
+              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>{dest.subtitle}</div>
+            </Link>
+          </motion.div>
         ))}
       </div>
     </section>

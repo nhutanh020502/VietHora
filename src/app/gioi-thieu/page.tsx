@@ -40,7 +40,7 @@ export default function AboutPage() {
         position: 'relative',
         overflow: 'hidden',
         background:
-          'radial-gradient(circle at 10% 6%, rgba(115, 168, 212, 0.16) 0%, transparent 40%), radial-gradient(circle at 90% 28%, rgba(184, 148, 79, 0.14) 0%, transparent 38%), radial-gradient(circle at 82% 58%, rgba(115, 168, 212, 0.12) 0%, transparent 38%), radial-gradient(circle at 15% 78%, rgba(184, 148, 79, 0.11) 0%, transparent 42%), linear-gradient(180deg, #f7f5ef 0%, #f2efe7 55%, #f5f3ee 100%)',
+          'radial-gradient(circle at 10% 6%, rgba(115, 168, 212, 0.08) 0%, transparent 40%), radial-gradient(circle at 90% 28%, rgba(184, 148, 79, 0.08) 0%, transparent 38%), radial-gradient(circle at 82% 58%, rgba(115, 168, 212, 0.06) 0%, transparent 38%), radial-gradient(circle at 15% 78%, rgba(184, 148, 79, 0.06) 0%, transparent 42%), linear-gradient(180deg, #ebe7de 0%, #e4dfd4 55%, #e8e3d8 100%)',
       }}
     >
       {/* Subtle Paper Dot-Grid Texture */}
@@ -49,7 +49,7 @@ export default function AboutPage() {
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'radial-gradient(rgba(20, 44, 76, 0.045) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(rgba(20, 44, 76, 0.035) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
           pointerEvents: 'none',
           zIndex: 0,
@@ -71,7 +71,7 @@ export default function AboutPage() {
           width: '1200px',
           height: '600px',
           pointerEvents: 'none',
-          opacity: 0.28,
+          opacity: 0.16,
           zIndex: 0,
         }}
       >
@@ -101,7 +101,7 @@ export default function AboutPage() {
           width: '100%',
           height: '720px',
           pointerEvents: 'none',
-          opacity: 0.26,
+          opacity: 0.15,
           zIndex: 0,
         }}
       >
@@ -140,7 +140,7 @@ export default function AboutPage() {
           width: '1200px',
           height: '400px',
           pointerEvents: 'none',
-          opacity: 0.24,
+          opacity: 0.14,
           zIndex: 0,
         }}
       >

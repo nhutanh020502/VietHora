@@ -2,13 +2,17 @@
 
 import Link from 'next/link';
 import { BRAND_INFO } from '@/data/content';
+import { ACTIVE_SEASONAL_THEME } from '@/config/seasonalTheme';
 import { useLanguage } from '@/lib/i18n';
+import NoelFooterVillage from './noel/NoelFooterVillage';
 
 export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer
+    <>
+      {ACTIVE_SEASONAL_THEME === 'noel' && <NoelFooterVillage />}
+      <footer
       id="colophon"
       style={{
         background: 'var(--navy-footer)',
@@ -131,5 +135,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

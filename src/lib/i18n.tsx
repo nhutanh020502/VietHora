@@ -24,14 +24,18 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>('vi');
 
   useEffect(() => {
+    let timer: number | undefined;
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === 'en' || saved === 'vi') {
-        setLangState(saved);
+        timer = window.setTimeout(() => setLangState(saved), 0);
       }
     } catch {
       // ignore storage errors
     }
+    return () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
   }, []);
 
   const setLang = (next: Lang) => {

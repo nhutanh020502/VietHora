@@ -140,11 +140,11 @@ a {
   padding: 0;
 }
 
-.vh-nav-list > li {
+.vh-nav-list>li {
   position: relative;
 }
 
-.vh-nav-list > li > a {
+.vh-nav-list>li>a {
   position: relative;
   font-size: 12.5px;
   font-weight: 700;
@@ -159,16 +159,16 @@ a {
   transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-.vh-nav-list > li > a .vh-caret {
+.vh-nav-list>li>a .vh-caret {
   font-size: 10px;
   transition: transform 0.25s ease;
 }
 
-.vh-nav-list > li:hover > a .vh-caret {
+.vh-nav-list>li:hover>a .vh-caret {
   transform: rotate(180deg);
 }
 
-.vh-nav-list > li > a::after {
+.vh-nav-list>li>a::after {
   content: '';
   position: absolute;
   left: 14px;
@@ -181,17 +181,17 @@ a {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vh-nav-list > li > a:hover {
+.vh-nav-list>li>a:hover {
   color: var(--gold-hover);
   background: rgba(255, 255, 255, 0.06);
 }
 
-.vh-nav-list > li > a:hover::after,
-.vh-nav-list > li.current-menu-item > a::after {
+.vh-nav-list>li>a:hover::after,
+.vh-nav-list>li.current-menu-item>a::after {
   transform: scaleX(1);
 }
 
-.vh-nav-list > li.current-menu-item > a {
+.vh-nav-list>li.current-menu-item>a {
   color: var(--gold-hover);
   background: rgba(200, 164, 93, 0.12);
 }
@@ -219,7 +219,7 @@ a {
   transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s;
 }
 
-.vh-nav-list li:hover > ul.sub-menu {
+.vh-nav-list li:hover>ul.sub-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -251,7 +251,7 @@ a {
 }
 
 .vh-btn-gold {
-  background: linear-gradient(135deg, #c2a15e 0%, #b3904c 100%);
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
   color: #ffffff;
   padding: 10px 20px;
   border-radius: 999px;
@@ -265,15 +265,15 @@ a {
   gap: 8px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(179, 144, 76, 0.24);
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
   transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   white-space: nowrap;
 }
 
 .vh-btn-gold:hover {
-  background: linear-gradient(135deg, #ccac6c 0%, #bd9a57 100%);
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(179, 144, 76, 0.32);
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.34);
 }
 
 .vh-btn-navy-outline {
@@ -323,27 +323,33 @@ a {
     border-top: 1px solid var(--border);
     padding: 12px 0 20px;
   }
+
   .vh-nav-strip.is-active {
     display: block;
   }
+
   .vh-nav-list {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
   }
-  .vh-nav-list > li {
+
+  .vh-nav-list>li {
     border-bottom: 1px solid #f0ece3;
   }
-  .vh-nav-list > li > a {
+
+  .vh-nav-list>li>a {
     color: var(--navy);
     padding: 13px 6px;
     justify-content: space-between;
     width: 100%;
   }
-  .vh-nav-list > li.current-menu-item > a {
+
+  .vh-nav-list>li.current-menu-item>a {
     color: var(--navy);
     background: var(--cream);
   }
+
   .vh-nav-list ul.sub-menu {
     position: static;
     opacity: 1;
@@ -357,14 +363,17 @@ a {
     background: var(--cream);
     margin-bottom: 8px;
   }
+
   .vh-btn-navy-outline.desktop-only {
     display: none;
   }
+
   .vh-mobile-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
+
   .vh-mobile-drawer-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -377,9 +386,11 @@ a {
   .container {
     width: calc(100% - 32px);
   }
-  .vh-topbar-inner > span {
+
+  .vh-topbar-inner>span {
     display: none;
   }
+
   .vh-topbar-inner {
     justify-content: center;
   }
@@ -413,12 +424,10 @@ a {
 .vh-hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(7, 25, 46, 0.72) 0%,
-    rgba(16, 43, 78, 0.36) 52%,
-    rgba(7, 25, 46, 0.06) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(7, 25, 46, 0.72) 0%,
+      rgba(16, 43, 78, 0.36) 52%,
+      rgba(7, 25, 46, 0.06) 100%);
   z-index: 2;
 }
 
@@ -579,6 +588,7 @@ a {
     margin-top: 24px;
   }
 }
+
 @media (max-width: 640px) {
   .vh-shortcuts-wrap {
     grid-template-columns: repeat(2, 1fr);
@@ -641,12 +651,12 @@ a {
 
 /* ── Favorite Destinations (Oval Luxury Cards) ────────────────────────────── */
 .fav-dest-sec {
-  padding: 20px 0 44px;
+  padding: 6px 0 36px;
 }
 
 .fav-dest-sec .snt-section-header {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .fav-dest-grid {
@@ -698,6 +708,7 @@ a {
     justify-content: flex-start;
     padding-bottom: 10px;
   }
+
   .fav-dest-oval-wrap {
     width: 115px;
     height: 210px;
@@ -1002,13 +1013,23 @@ a {
 }
 
 @keyframes marqueeLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes marqueeRight {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .snt-big-visa-pill {
@@ -1095,6 +1116,7 @@ a {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 @media (max-width: 640px) {
   .vh-news-grid {
     grid-template-columns: 1fr;
@@ -1243,10 +1265,12 @@ a {
 .vh-fab-messenger::before {
   border-color: #3381cc;
 }
+
 .vh-fab-zalo::before {
   border-color: #2b70ba;
   animation-delay: 0.4s;
 }
+
 .vh-fab-phone::before {
   border-color: #237565;
   animation-delay: 0.8s;
@@ -1257,10 +1281,12 @@ a {
     transform: scale(0.92);
     opacity: 0.55;
   }
+
   70% {
     transform: scale(1.28);
     opacity: 0;
   }
+
   100% {
     transform: scale(1.28);
     opacity: 0;
@@ -1273,8 +1299,473 @@ a {
     bottom: 16px;
     gap: 10px;
   }
+
   .vh-fab {
     width: 44px;
     height: 44px;
+  }
+}
+
+/* ── Seasonal Themes (controlled via src/config/seasonalTheme.ts) ──────────── */
+/* Keep unified Navy + Gold + Cream brand palette; layer winter frost & shimmer cleanly */
+html[data-theme='noel'] {
+  --cream: #f4f7fa;
+  --border: #dce4ea;
+}
+
+html[data-theme='noel'] .vh-nav-strip {
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 4px 18px rgba(14, 32, 56, 0.16);
+}
+
+/* Frosted Glassmorphism on Search Card */
+html[data-theme='noel'] .vh-search-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 16px 38px rgba(20, 44, 76, 0.09);
+}
+
+/* Snow Cap on Tour Cards */
+html[data-theme='noel'] .vh-tour-card {
+  position: relative;
+  border-top: 3px solid #ffffff;
+  box-shadow: 0 12px 30px rgba(14, 32, 56, 0.08);
+}
+
+/* Subtle Gold Shimmer sweep on primary gold CTA buttons */
+html[data-theme='noel'] .vh-btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-theme='noel'] .vh-btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 245, 210, 0.45), transparent);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+html[data-theme='noel'] .vh-btn-gold:hover::after {
+  left: 140%;
+}
+
+/* Santa Hat on Header Logo */
+.vh-logo-santa-hat {
+  position: absolute;
+  top: -11px;
+  left: -10px;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+}
+
+/* Swinging Pine Garland & Interactive Ornaments */
+.vh-noel-garland-wrap {
+  position: relative;
+  width: 100%;
+  height: 78px;
+  margin-bottom: -78px;
+  z-index: 45;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.vh-noel-garland-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.vh-noel-ornament-anchor {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.vh-noel-ornament-swing {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: vhOrnamentSwing 4.2s ease-in-out infinite alternate;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.vh-noel-ornament-anchor:hover .vh-noel-ornament-swing {
+  animation-duration: 0.9s;
+  filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.95));
+  transform: scale(1.18);
+}
+
+@keyframes vhOrnamentSwing {
+  0% {
+    transform: rotate(-6deg);
+  }
+
+  100% {
+    transform: rotate(6deg);
+  }
+}
+
+.vh-noel-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vhBulbTwinkle 1.6s ease-in-out infinite;
+}
+
+@keyframes vhBulbTwinkle {
+
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.28);
+  }
+}
+
+/* Flying Santa & Reindeer Sleigh */
+.vh-santa-flyer {
+  position: fixed;
+  top: 118px;
+  left: -260px;
+  z-index: 880;
+  pointer-events: none;
+  animation: vhSantaFly 14s linear infinite;
+  filter: drop-shadow(0 6px 14px rgba(11, 36, 29, 0.35));
+}
+
+@keyframes vhSantaFly {
+  0% {
+    transform: translate3d(0, 12px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  25% {
+    transform: translate3d(32vw, -18px, 0) rotate(2deg);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate3d(68vw, 10px, 0) rotate(-2deg);
+    opacity: 1;
+  }
+
+  74% {
+    transform: translate3d(calc(100vw + 320px), -22px, 0) rotate(3deg);
+    opacity: 1;
+  }
+
+  78%,
+  100% {
+    transform: translate3d(calc(100vw + 340px), -22px, 0);
+    opacity: 0;
+  }
+}
+
+/* Interactive Bottom-Left Noel Corner */
+.vh-noel-corner {
+  position: fixed;
+  left: 18px;
+  bottom: 70px;
+  z-index: 920;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.vh-noel-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vh-noel-gift-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 215, 110, 0.85);
+  background: linear-gradient(135deg, #c62828, #8e1b22);
+  box-shadow: 0 8px 22px rgba(142, 27, 34, 0.42);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: transform 0.22s ease;
+}
+
+.vh-noel-gift-btn:hover {
+  transform: scale(1.1);
+}
+
+.vh-noel-gift-btn.is-shaking {
+  animation: vhGiftShake 0.5s ease-in-out;
+}
+
+@keyframes vhGiftShake {
+
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(-14deg) scale(1.15);
+  }
+
+  50% {
+    transform: rotate(14deg) scale(1.15);
+  }
+
+  75% {
+    transform: rotate(-8deg) scale(1.08);
+  }
+}
+
+.vh-noel-snowman {
+  position: absolute;
+  top: -22px;
+  right: -10px;
+  animation: vhSnowmanBob 2.4s ease-in-out infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes vhSnowmanBob {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+
+  50% {
+    transform: translateY(-4px) rotate(6deg);
+  }
+}
+
+.vh-noel-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #12352c;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(18, 53, 44, 0.16);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.vh-noel-pill-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+.vh-noel-pill-btn.is-active {
+  background: #12352c;
+  color: #fff7e6;
+  border-color: #c89b4b;
+}
+
+.vh-noel-gift-popup {
+  position: relative;
+  width: 280px;
+  padding: 18px 16px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(200, 155, 75, 0.65);
+  box-shadow: 0 20px 44px rgba(11, 36, 29, 0.24);
+  animation: vhPopupIn 0.26s ease-out;
+}
+
+@keyframes vhPopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vh-noel-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(18, 53, 44, 0.08);
+  color: #12352c;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Aurora + Snowy Ridge above Footer */
+.vh-noel-village {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(180deg, #0b241d 0%, #103229 60%, #091d17 100%);
+  overflow: hidden;
+  margin-top: 32px;
+}
+
+.vh-noel-aurora {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 25% 30%, rgba(46, 196, 182, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 20%, rgba(200, 155, 75, 0.22) 0%, transparent 50%);
+  animation: vhAuroraDrift 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes vhAuroraDrift {
+  0% {
+    transform: translateX(-4%) scaleY(1);
+  }
+
+  100% {
+    transform: translateX(4%) scaleY(1.12);
+  }
+}
+
+.vh-noel-village-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vh-noel-star {
+  animation: vhBulbTwinkle 3s ease-in-out infinite;
+}
+
+.vh-noel-smoke {
+  animation: vhSmokeRise 3.2s ease-in-out infinite;
+}
+
+@keyframes vhSmokeRise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translateY(-10px) scale(1.45);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .vh-noel-corner {
+    left: 12px;
+    bottom: 66px;
+  }
+
+  .vh-noel-pill-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .vh-noel-garland-wrap {
+    height: 48px;
+    margin-bottom: -48px;
+  }
+}
+
+/* ── Compact Single-Tier Header (Rich Deep Navy) ──────────────────────────── */
+.vh-single-header {
+  background: linear-gradient(90deg, #11243d 0%, #162d4c 50%, #1f3c63 100%);
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 6px 22px rgba(14, 32, 56, 0.22);
+}
+
+.vh-single-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 74px;
+  padding: 8px 0;
+}
+
+.vh-desktop-nav .vh-nav-list>li>a {
+  color: #e2e8f0;
+  padding: 10px 12px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.vh-desktop-nav .vh-nav-list>li>a:hover,
+.vh-desktop-nav .vh-nav-list>li.current-menu-item>a {
+  color: var(--gold-hover);
+  background: rgba(200, 164, 93, 0.14);
+  border-radius: 8px;
+}
+
+.vh-desktop-nav .vh-nav-list>li>a::after {
+  bottom: 2px;
+  background: var(--gold);
+}
+
+.vh-single-header .vh-mobile-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.vh-mobile-drawer {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .vh-desktop-nav {
+    display: none;
+  }
+
+  .vh-mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vh-mobile-drawer.is-active {
+    display: block;
+  }
+
+  .vh-mobile-drawer-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
   }
 }

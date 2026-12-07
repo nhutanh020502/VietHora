@@ -1,6 +1,7 @@
 import HeroSection from '@/components/home/HeroSection';
 import FavoriteDestinations from '@/components/home/FavoriteDestinations';
 import TourSection from '@/components/home/TourSection';
+import VietnamExplorer from '@/components/home/VietnamExplorer';
 import WhyChooseSection from '@/components/home/WhyChooseSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import BlogAndNewsSection from '@/components/home/BlogAndNewsSection';
@@ -25,6 +26,8 @@ export default function HomePage() {
           />
         </main>
       </div>
+
+      <VietnamExplorer />
 
       <WhyChooseSection />
 

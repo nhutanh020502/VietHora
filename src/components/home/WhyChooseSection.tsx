@@ -1,5 +1,6 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n';
 
 export default function WhyChooseSection() {
@@ -62,7 +63,8 @@ export default function WhyChooseSection() {
           'radial-gradient(circle at 85% 15%, rgba(200, 164, 93, 0.18) 0%, transparent 45%), linear-gradient(135deg, #0b2039 0%, #102b4e 55%, #173b63 100%)',
         color: '#ffffff',
         padding: '72px 0',
-        margin: '44px 0',
+        margin: '0 0 44px',
+        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
       }}
     >
       <div className="container">
@@ -82,9 +84,14 @@ export default function WhyChooseSection() {
         </div>
 
         <div className="vh-values-grid" style={{ marginTop: 0 }}>
-          {values.map((v) => (
-            <article
+          {values.map((v, idx) => (
+            <motion.article
               key={v.num}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              whileHover={{ y: -6 }}
               style={{
                 background: 'rgba(255, 255, 255, 0.06)',
                 backdropFilter: 'blur(10px)',
@@ -155,7 +162,7 @@ export default function WhyChooseSection() {
               <p style={{ margin: 0, fontSize: '14px', color: '#d5dfeb', lineHeight: 1.7 }}>
                 {v.desc}
               </p>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
