@@ -47,9 +47,10 @@ export default function Footer() {
                 'Specializing in Vietnam domestic tours: Discovery, authentic experiences & local culture.'
               )}
             </p>
-            <div style={{ display: 'flex', gap: '14px', fontSize: '11px', letterSpacing: '0.14em', color: 'var(--gold)', fontWeight: 700 }}>
+            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', fontSize: '11px', letterSpacing: '0.14em', color: 'var(--gold)', fontWeight: 700 }}>
               <a href={`mailto:${BRAND_INFO.email}`}>EMAIL ↗</a>
-              <a href={`tel:${BRAND_INFO.hotlineTel}`}>CALL ↗</a>
+              <a href={`tel:${BRAND_INFO.hotlineTel}`}>HOTLINE ↗</a>
+              <a href={`tel:${BRAND_INFO.consultPhoneTel}`}>{t('TƯ VẤN', 'CONSULT')} ↗</a>
               <a href={BRAND_INFO.zaloUrl} target="_blank" rel="noopener noreferrer">
                 ZALO ↗
               </a>
@@ -62,9 +63,17 @@ export default function Footer() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px' }}>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--gold)', letterSpacing: '0.12em' }}>PHONE</div>
+                <div style={{ fontSize: '11px', color: 'var(--gold)', letterSpacing: '0.12em' }}>HOTLINE</div>
                 <a href={`tel:${BRAND_INFO.hotlineTel}`} style={{ color: '#ffffff', fontWeight: 700 }}>
                   {BRAND_INFO.hotline}
+                </a>
+              </div>
+              <div>
+                <div style={{ fontSize: '11px', color: 'var(--gold)', letterSpacing: '0.12em' }}>
+                  {t('SĐT TƯ VẤN', 'CONSULTATION')}
+                </div>
+                <a href={`tel:${BRAND_INFO.consultPhoneTel}`} style={{ color: '#ffffff', fontWeight: 700 }}>
+                  {BRAND_INFO.consultPhone}
                 </a>
               </div>
               <div>

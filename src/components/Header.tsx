@@ -2,14 +2,16 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BRAND_INFO } from '@/data/content';
 import { ACTIVE_SEASONAL_THEME } from '@/config/seasonalTheme';
 import { useLanguage } from '@/lib/i18n';
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [phoneMenuOpen, setPhoneMenuOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const phoneMenuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const { lang, setLang, t: rawT } = useLanguage();
   const closeMenu = () => setMobileOpen(false);
@@ -17,6 +19,24 @@ export default function Header() {
   useEffect(() => {
     setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (!phoneMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (phoneMenuRef.current && !phoneMenuRef.current.contains(e.target as Node)) {
+        setPhoneMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPhoneMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [phoneMenuOpen]);
 
   const activeLang = hydrated ? lang : 'vi';
   const t = (vi: string, en: string) => (hydrated ? rawT(vi, en) : vi);
@@ -178,21 +198,85 @@ export default function Header() {
             </button>
           </div>
 
-          <a
-            href={`tel:${BRAND_INFO.hotlineTel}`}
-            className="vh-btn-navy-outline desktop-only"
-            style={{
-              padding: '8px 14px',
-              color: '#ffffff',
-              borderColor: 'rgba(255, 255, 255, 0.35)',
-              background: 'rgba(255, 255, 255, 0.06)',
-            }}
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-            {BRAND_INFO.hotline}
-          </a>
+          <div ref={phoneMenuRef} className="desktop-only" style={{ position: 'relative' }}>
+            <button
+              type="button"
+              onClick={() => setPhoneMenuOpen((prev) => !prev)}
+              aria-expanded={phoneMenuOpen}
+              aria-haspopup="menu"
+              className="vh-btn-navy-outline"
+              style={{
+                padding: '8px 14px',
+                color: '#ffffff',
+                borderColor: 'rgba(255, 255, 255, 0.35)',
+                background: 'rgba(255, 255, 255, 0.06)',
+              }}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              {BRAND_INFO.hotline}
+              <span className="vh-caret" style={{ marginLeft: '2px' }}>▾</span>
+            </button>
+
+            {phoneMenuOpen && (
+              <div
+                role="menu"
+                aria-label={t('Số điện thoại liên hệ', 'Contact numbers')}
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 8px)',
+                  right: 0,
+                  minWidth: '216px',
+                  background: '#0e2038',
+                  border: '1px solid rgba(201, 169, 98, 0.45)',
+                  borderRadius: '12px',
+                  padding: '6px',
+                  boxShadow: '0 14px 32px rgba(10, 22, 40, 0.35)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px',
+                  zIndex: 80,
+                }}
+              >
+                <a
+                  href={`tel:${BRAND_INFO.hotlineTel}`}
+                  role="menuitem"
+                  onClick={() => setPhoneMenuOpen(false)}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    padding: '8px 12px',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.12em', color: 'var(--gold)', textTransform: 'uppercase' }}>
+                    Hotline
+                  </span>
+                  <span style={{ fontSize: '14px', fontWeight: 700, color: '#ffffff' }}>{BRAND_INFO.hotline}</span>
+                </a>
+                <a
+                  href={`tel:${BRAND_INFO.consultPhoneTel}`}
+                  role="menuitem"
+                  onClick={() => setPhoneMenuOpen(false)}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    padding: '8px 12px',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                  }}
+                >
+                  <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.12em', color: 'var(--gold)', textTransform: 'uppercase' }}>
+                    {t('SĐT Tư Vấn', 'Consultation')}
+                  </span>
+                  <span style={{ fontSize: '14px', fontWeight: 700, color: '#ffffff' }}>{BRAND_INFO.consultPhone}</span>
+                </a>
+              </div>
+            )}
+          </div>
 
           <a href={BRAND_INFO.zaloUrl} target="_blank" rel="noopener noreferrer" className="vh-btn-gold desktop-only" style={{ padding: '9px 16px' }}>
             {t('Zalo Tư Vấn', 'Zalo Chat')}
@@ -215,7 +299,10 @@ export default function Header() {
           {navItems}
           <div className="vh-mobile-drawer-actions">
             <a href={`tel:${BRAND_INFO.hotlineTel}`} className="vh-btn-navy-outline">
-              {BRAND_INFO.hotline}
+              Hotline: {BRAND_INFO.hotline}
+            </a>
+            <a href={`tel:${BRAND_INFO.consultPhoneTel}`} className="vh-btn-navy-outline">
+              {t('Tư vấn', 'Consult')}: {BRAND_INFO.consultPhone}
             </a>
             <a href={BRAND_INFO.zaloUrl} target="_blank" rel="noopener noreferrer" className="vh-btn-gold">
               {t('Zalo Tư Vấn', 'Zalo Chat')}

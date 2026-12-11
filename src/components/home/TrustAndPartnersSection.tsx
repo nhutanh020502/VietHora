@@ -87,6 +87,9 @@ export default function TrustAndPartnersSection() {
           </div>
         </div>
         <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+          <a href={`tel:${BRAND_INFO.consultPhoneTel}`} className="vh-btn-navy-outline">
+            Tư vấn: {BRAND_INFO.consultPhone}
+          </a>
           <a href={BRAND_INFO.zaloUrl} target="_blank" rel="noopener noreferrer" className="vh-btn-gold">
             Chat Zalo Ngay
           </a>

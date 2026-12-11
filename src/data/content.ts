@@ -233,6 +233,8 @@ export const BRAND_INFO = {
   tagline: 'Beyond Every Horizon – Chạm đến mọi chân trời',
   hotline: '0931 795 135',
   hotlineTel: '0931795135',
+  consultPhone: '0838 736 644',
+  consultPhoneTel: '0838736644',
   email: 'viehora.travel@gmail.com',
   address: '69/68 Đặng Thùy Trâm, Phường Bình Lợi Trung, TP. Hồ Chí Minh',
   zaloUrl: 'https://zalo.me/0931795135',

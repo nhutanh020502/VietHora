@@ -1242,6 +1242,55 @@ a {
   background: linear-gradient(135deg, #237565 0%, #19594d 100%);
 }
 
+.vh-fab-phone-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.vh-fab-phone-popover {
+  position: absolute;
+  right: 58px;
+  bottom: 0;
+  min-width: 204px;
+  background: #0e2038;
+  border: 1px solid rgba(201, 169, 98, 0.45);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(10, 22, 40, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 95;
+}
+
+.vh-fab-phone-item {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 11px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+
+.vh-fab-phone-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vh-fab-phone-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.vh-fab-phone-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
 .vh-fab-top {
   background: linear-gradient(135deg, #162d4c 0%, #11243d 100%);
   border: 1.5px solid var(--gold);

@@ -143,12 +143,26 @@ export default function FlightPage() {
               Cần Báo Giá Vé Máy Bay Nhanh Trong 5 Phút?
             </h3>
             <p style={{ margin: 0, color: '#cbd5e1', fontSize: '14px' }}>
-              Liên hệ trực tiếp Booker VIEHORA TRAVEL qua Hotline {BRAND_INFO.hotline} hoặc Zalo 24/7.
+              Liên hệ trực tiếp Booker VIEHORA TRAVEL qua Hotline {BRAND_INFO.hotline}, SĐT tư vấn {BRAND_INFO.consultPhone} hoặc Zalo 24/7.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <a href={`tel:${BRAND_INFO.hotlineTel}`} className="vh-btn-gold">
-              Gọi {BRAND_INFO.hotline}
+              Hotline {BRAND_INFO.hotline}
+            </a>
+            <a
+              href={`tel:${BRAND_INFO.consultPhoneTel}`}
+              style={{
+                padding: '10px 18px',
+                borderRadius: '6px',
+                border: '1px solid rgba(255,255,255,0.5)',
+                color: '#ffffff',
+                fontWeight: 700,
+                fontSize: '12px',
+                textTransform: 'uppercase',
+              }}
+            >
+              Tư vấn {BRAND_INFO.consultPhone}
             </a>
             <a
               href={BRAND_INFO.zaloUrl}

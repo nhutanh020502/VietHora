@@ -455,6 +455,13 @@ export default function TourDetailClient({ tour: rawTour, relatedTours }: TourDe
               >
                 {t('Tư Vấn Qua Zalo', 'Chat on Zalo')} ({BRAND_INFO.hotline})
               </a>
+              <a
+                href={`tel:${BRAND_INFO.consultPhoneTel}`}
+                className="vh-btn-navy-outline"
+                style={{ width: '100%', padding: '12px 20px' }}
+              >
+                {t('SĐT Tư Vấn', 'Consultation')}: {BRAND_INFO.consultPhone}
+              </a>
             </div>
           </div>
         </div>

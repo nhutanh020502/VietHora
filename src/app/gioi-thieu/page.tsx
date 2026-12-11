@@ -332,7 +332,7 @@ export default function AboutPage() {
                   <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--navy)' }}>{BRAND_INFO.legalName}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{BRAND_INFO.address}</div>
                   <div style={{ fontSize: '12px', color: '#947438', fontWeight: 600 }}>
-                    Hotline: {BRAND_INFO.hotline} · {BRAND_INFO.email}
+                    Hotline: {BRAND_INFO.hotline} · {t('SĐT tư vấn', 'Consult')}: {BRAND_INFO.consultPhone} · {BRAND_INFO.email}
                   </div>
                 </div>
               </div>
@@ -471,7 +471,7 @@ export default function AboutPage() {
                 {t('Sẵn sàng cho hành trình tiếp theo?', 'Ready for your next journey?')}
               </div>
               <div style={{ fontSize: '13.5px', color: '#dbe4ef' }}>
-                {BRAND_INFO.address} · Hotline: <strong>{BRAND_INFO.hotline}</strong>
+                {BRAND_INFO.address} · Hotline: <strong>{BRAND_INFO.hotline}</strong> · {t('SĐT tư vấn', 'Consult')}: <strong>{BRAND_INFO.consultPhone}</strong>
               </div>
             </div>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
