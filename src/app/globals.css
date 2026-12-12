@@ -364,8 +364,8 @@ a {
     margin-bottom: 8px;
   }
 
-  .vh-btn-navy-outline.desktop-only {
-    display: none;
+  .desktop-only {
+    display: none !important;
   }
 
   .vh-mobile-btn {
@@ -379,6 +379,23 @@ a {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-top: 16px;
+  }
+
+  .vh-mobile-drawer-actions .vh-btn-gold {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .vh-mobile-drawer-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .vh-mobile-drawer-actions .vh-btn-navy-outline,
+  .vh-mobile-drawer-actions .vh-btn-gold {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 12px;
   }
 }
 
@@ -1353,6 +1370,12 @@ a {
     width: 44px;
     height: 44px;
   }
+
+  .vh-fab-phone-popover {
+    right: 52px;
+    min-width: 192px;
+    max-width: calc(100vw - 82px);
+  }
 }
 
 /* ── Seasonal Themes (controlled via src/config/seasonalTheme.ts) ──────────── */
@@ -1797,8 +1820,9 @@ html[data-theme='noel'] .vh-btn-gold:hover::after {
 }
 
 @media (max-width: 1100px) {
-  .vh-desktop-nav {
-    display: none;
+  .vh-desktop-nav,
+  .vh-single-header .desktop-only {
+    display: none !important;
   }
 
   .vh-mobile-btn {
@@ -1809,12 +1833,59 @@ html[data-theme='noel'] .vh-btn-gold:hover::after {
 
   .vh-mobile-drawer.is-active {
     display: block;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 12px 0 20px;
+  }
+
+  .vh-mobile-drawer .vh-nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .vh-mobile-drawer .vh-nav-list>li {
+    border-bottom: 1px solid #f0ece3;
+  }
+
+  .vh-mobile-drawer .vh-nav-list>li>a {
+    color: var(--navy);
+    padding: 13px 6px;
+    justify-content: space-between;
+    width: 100%;
   }
 
   .vh-mobile-drawer-actions {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-top: 14px;
-    flex-wrap: wrap;
+  }
+
+  .vh-mobile-drawer-actions .vh-btn-gold {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .vh-single-header-inner {
+    gap: 8px;
+    min-height: 64px;
+  }
+
+  .vh-single-header .vh-brand {
+    padding: 4px 8px !important;
+  }
+
+  .vh-single-header .vh-brand img {
+    height: 34px !important;
+  }
+
+  .vh-header-actions {
+    gap: 8px;
+  }
+
+  .vh-mobile-drawer-actions {
+    grid-template-columns: 1fr;
   }
 }
