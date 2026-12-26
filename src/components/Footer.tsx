@@ -144,7 +144,8 @@ export default function Footer() {
                 borderRadius: '14px',
                 overflow: 'hidden',
                 boxShadow: '0 14px 32px rgba(4, 12, 24, 0.35)',
-                maxWidth: '320px',
+                width: '100%',
+                maxWidth: '340px',
               }}
             >
               {/* Fanpage Cover Banner */}

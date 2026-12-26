@@ -178,7 +178,7 @@ export default function NewsListPage() {
                 transition={{ duration: 0.45 }}
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
                   background: '#ffffff',
                   borderRadius: '22px',
                   overflow: 'hidden',
@@ -313,8 +313,8 @@ export default function NewsListPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
-                  gap: '26px',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))',
+                  gap: '24px',
                 }}
               >
                 {rest.map((post, idx) => (

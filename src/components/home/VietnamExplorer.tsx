@@ -174,8 +174,8 @@ export default function VietnamExplorer() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '32px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gap: '24px',
             alignItems: 'center',
           }}
         >
@@ -206,7 +206,7 @@ export default function VietnamExplorer() {
               GPS // {activeRegion.coords}
             </span>
 
-            <svg viewBox="0 0 340 400" width="320" height="376" style={{ overflow: 'visible' }}>
+            <svg viewBox="0 0 340 400" style={{ width: '100%', maxWidth: '320px', height: 'auto', overflow: 'visible' }}>
               {/* Subtle Coordinate Grid */}
               <line x1="20" y1="100" x2="320" y2="100" stroke="rgba(148,163,184,0.1)" strokeDasharray="3 4" />
               <line x1="20" y1="200" x2="320" y2="200" stroke="rgba(148,163,184,0.1)" strokeDasharray="3 4" />

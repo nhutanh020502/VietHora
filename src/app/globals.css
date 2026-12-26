@@ -1447,14 +1447,23 @@ html[data-theme='noel'] .vh-tour-card {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .vh-noel-corner-left,
   .vh-noel-corner-right {
-    transform: scale(0.68);
+    transform: scale(0.56);
     transform-origin: top left;
   }
   .vh-noel-corner-right {
     transform-origin: top right;
+  }
+}
+
+@media (max-width: 680px) {
+  .vh-noel-corner-left,
+  .vh-noel-corner-right {
+    top: 64px;
+    transform: scale(0.38);
+    opacity: 0.92;
   }
 }
 
@@ -1981,14 +1990,23 @@ html[data-theme='tet'] .vh-tour-card {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .vh-tet-corner-left,
   .vh-tet-corner-right {
-    transform: scale(0.68);
+    transform: scale(0.56);
     transform-origin: top left;
   }
   .vh-tet-corner-right {
     transform-origin: top right;
+  }
+}
+
+@media (max-width: 680px) {
+  .vh-tet-corner-left,
+  .vh-tet-corner-right {
+    top: 64px;
+    transform: scale(0.38);
+    opacity: 0.92;
   }
 }
 
