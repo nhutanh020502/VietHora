@@ -6,8 +6,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingContact from '@/components/FloatingContact';
 import SeasonalOverlay from '@/components/SeasonalOverlay';
-import { ACTIVE_SEASONAL_THEME } from '@/config/seasonalTheme';
 import { LanguageProvider } from '@/lib/i18n';
+import { SeasonalThemeProvider } from '@/lib/themeStore';
 
 const beVietnamPro = Be_Vietnam_Pro({
   weight: ['400', '500', '600', '700', '800'],
@@ -32,20 +32,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" data-theme={ACTIVE_SEASONAL_THEME} className={beVietnamPro.variable}>
+    <html lang="vi" data-theme="none" suppressHydrationWarning className={beVietnamPro.variable}>
       <body>
-        <LanguageProvider>
-          <SeasonalOverlay slot="global" />
-          <Suspense fallback={null}>
-            <Header />
-          </Suspense>
-          <SeasonalOverlay slot="below-header" />
-          <div id="page" className="site-main-content">
-            {children}
-          </div>
-          <Footer />
-          <FloatingContact />
-        </LanguageProvider>
+        <SeasonalThemeProvider>
+          <LanguageProvider>
+            <SeasonalOverlay slot="global" />
+            <Suspense fallback={null}>
+              <Header />
+            </Suspense>
+            <SeasonalOverlay slot="below-header" />
+            <div id="page" className="site-main-content">
+              {children}
+            </div>
+            <Footer />
+            <FloatingContact />
+          </LanguageProvider>
+        </SeasonalThemeProvider>
       </body>
     </html>
   );

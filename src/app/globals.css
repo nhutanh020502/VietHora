@@ -1378,33 +1378,84 @@ a {
   }
 }
 
-/* ── Seasonal Themes (controlled via src/config/seasonalTheme.ts) ──────────── */
-/* Keep unified Navy + Gold + Cream brand palette; layer winter frost & shimmer cleanly */
+/* ── Seasonal Themes (controlled via /addtour -> Supabase site_settings) ──── */
+/* Nordic Glacial Winter Palette: Steel Ice Blue + Frosted Silver + Misty Snow */
 html[data-theme='noel'] {
-  --cream: #f4f7fa;
-  --border: #dce4ea;
+  --cream: #eef3f8;
+  --border: #d0deeb;
 }
 
-html[data-theme='noel'] .vh-nav-strip {
-  border-bottom: 2px solid var(--gold);
-  box-shadow: 0 4px 18px rgba(14, 32, 56, 0.16);
+html[data-theme='noel'] .vh-single-header {
+  background: linear-gradient(90deg, #1b365d 0%, #274c77 50%, #1b365d 100%);
+  border-bottom: 2px solid #93c5fd;
+  box-shadow: 0 6px 24px rgba(27, 54, 93, 0.22);
 }
 
 /* Frosted Glassmorphism on Search Card */
 html[data-theme='noel'] .vh-search-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 16px 38px rgba(20, 44, 76, 0.09);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid #cbdcf0;
+  box-shadow: 0 18px 42px rgba(27, 54, 93, 0.1), 0 0 0 3px rgba(147, 197, 253, 0.22);
 }
 
-/* Snow Cap on Tour Cards */
+/* Frosted Ice Rim on Tour Cards */
 html[data-theme='noel'] .vh-tour-card {
   position: relative;
-  border-top: 3px solid #ffffff;
-  box-shadow: 0 12px 30px rgba(14, 32, 56, 0.08);
+  border-top: 3px solid #93c5fd;
+  box-shadow: 0 12px 30px rgba(27, 54, 93, 0.08);
+}
+
+.vh-noel-corner-left,
+.vh-noel-corner-right {
+  position: fixed;
+  top: 74px;
+  z-index: 45;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(27, 54, 93, 0.18));
+}
+
+.vh-noel-corner-left {
+  left: 0;
+}
+
+.vh-noel-corner-right {
+  right: 0;
+}
+
+.vh-noel-side-garland {
+  position: fixed;
+  top: 255px;
+  z-index: 40;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(56, 189, 248, 0.28));
+}
+
+.vh-noel-side-left {
+  left: 16px;
+}
+
+.vh-noel-side-right {
+  right: 16px;
+}
+
+@media (max-width: 1440px) {
+  .vh-noel-side-garland {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .vh-noel-corner-left,
+  .vh-noel-corner-right {
+    transform: scale(0.68);
+    transform-origin: top left;
+  }
+  .vh-noel-corner-right {
+    transform-origin: top right;
+  }
 }
 
 /* Subtle Gold Shimmer sweep on primary gold CTA buttons */
@@ -1701,12 +1752,12 @@ html[data-theme='noel'] .vh-btn-gold:hover::after {
   cursor: pointer;
 }
 
-/* Aurora + Snowy Ridge above Footer */
+/* Arctic Midnight Aurora + Snowy Ridge above Footer */
 .vh-noel-village {
   position: relative;
   width: 100%;
   height: 90px;
-  background: linear-gradient(180deg, #0b241d 0%, #103229 60%, #091d17 100%);
+  background: linear-gradient(180deg, #1b365d 0%, #132847 55%, #0c1b30 100%);
   overflow: hidden;
   margin-top: 32px;
 }
@@ -1714,8 +1765,8 @@ html[data-theme='noel'] .vh-btn-gold:hover::after {
 .vh-noel-aurora {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 25% 30%, rgba(46, 196, 182, 0.28) 0%, transparent 55%),
-    radial-gradient(ellipse at 75% 20%, rgba(200, 155, 75, 0.22) 0%, transparent 50%);
+  background: radial-gradient(ellipse at 25% 30%, rgba(147, 197, 253, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 20%, rgba(224, 242, 254, 0.2) 0%, transparent 50%);
   animation: vhAuroraDrift 9s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -1813,6 +1864,169 @@ html[data-theme='noel'] .vh-btn-gold:hover::after {
 .vh-single-header .vh-mobile-btn {
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* ── Vietnamese Spring / Tet Theme ────────────────────────────────────────── */
+html[data-theme='tet'] {
+  --cream: #fdf8ee;
+  --border: #eedcb8;
+}
+
+html[data-theme='tet'] .vh-single-header {
+  background: linear-gradient(90deg, #7f1d1d 0%, #991b1b 50%, #7f1d1d 100%);
+  border-bottom: 2.5px solid #facc15;
+  box-shadow: 0 6px 24px rgba(127, 29, 29, 0.28);
+}
+
+html[data-theme='tet'] .vh-search-card {
+  border: 1.5px solid rgba(234, 179, 8, 0.55);
+  box-shadow: 0 18px 42px rgba(153, 27, 27, 0.12);
+}
+
+html[data-theme='tet'] .vh-tour-card {
+  border-top: 3px solid #facc15;
+}
+
+.vh-tet-corner-left,
+.vh-tet-corner-right {
+  position: fixed;
+  top: 74px;
+  z-index: 45;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(127, 29, 29, 0.22));
+}
+
+.vh-tet-corner-left {
+  left: 0;
+}
+
+.vh-tet-corner-right {
+  right: 0;
+}
+
+.vh-tet-scroll {
+  position: fixed;
+  top: 74px;
+  z-index: 40;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  filter: drop-shadow(0 12px 24px rgba(127, 29, 29, 0.34));
+}
+
+.vh-tet-scroll-cord {
+  width: 2.5px;
+  height: 145px;
+  background: linear-gradient(180deg, #b45309 0%, #facc15 55%, #b45309 100%);
+}
+
+.vh-tet-scroll-knot {
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  margin: -3px 0 -4px;
+  background: #dc2626;
+  border: 2px solid #facc15;
+  border-radius: 3px;
+  z-index: 2;
+}
+
+.vh-tet-scroll-left {
+  left: max(18px, calc((100vw - 1380px) / 4 - 44px));
+}
+
+.vh-tet-scroll-right {
+  right: max(18px, calc((100vw - 1380px) / 4 - 44px));
+}
+
+.vh-tet-scroll-rod {
+  width: 88px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #92400e, #fde047, #f59e0b, #fde047, #92400e);
+  border: 1.5px solid #78350f;
+}
+
+.vh-tet-scroll-body {
+  width: 72px;
+  padding: 20px 8px;
+  background: linear-gradient(180deg, #b91c1c 0%, #dc2626 50%, #991b1b 100%);
+  border-left: 3px solid #facc15;
+  border-right: 3px solid #facc15;
+  box-shadow: inset 0 0 0 2px rgba(250, 204, 21, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #fef08a;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.42);
+}
+
+.vh-tet-scroll-tassel {
+  width: 4px;
+  height: 36px;
+  background: linear-gradient(180deg, #facc15 0%, #dc2626 100%);
+  border-radius: 0 0 4px 4px;
+  box-shadow: -5px 4px 0 -1px #dc2626, 5px 4px 0 -1px #dc2626;
+}
+
+@media (max-width: 1440px) {
+  .vh-tet-scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .vh-tet-corner-left,
+  .vh-tet-corner-right {
+    transform: scale(0.68);
+    transform-origin: top left;
+  }
+  .vh-tet-corner-right {
+    transform-origin: top right;
+  }
+}
+
+.vh-tet-lixi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 2px solid #facc15;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: #fef08a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(185, 28, 28, 0.45), 0 0 0 3px rgba(250, 204, 21, 0.22);
+  cursor: pointer;
+}
+
+.vh-tet-lixi-popup {
+  position: relative;
+  width: 300px;
+  padding: 20px 18px 18px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(153, 27, 27, 0.97) 0%, rgba(127, 29, 29, 0.97) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid #facc15;
+  box-shadow: 0 22px 48px rgba(127, 29, 29, 0.42);
+}
+
+.vh-tet-footer-scene {
+  position: relative;
+  width: 100%;
+  height: 96px;
+  background: linear-gradient(180deg, #5c0f1a 0%, #261029 55%, #0c1b30 100%);
+  overflow: hidden;
+  margin-top: 32px;
 }
 
 .vh-mobile-drawer {

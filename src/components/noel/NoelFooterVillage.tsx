@@ -50,8 +50,8 @@ export default function NoelFooterVillage() {
 
       {/* Clean Minimal Snowy Ridge */}
       <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="vh-noel-village-svg">
-        <path d="M0,58 Q360,18 720,52 T1440,38 L1440,90 L0,90 Z" fill="rgba(255, 255, 255, 0.12)" />
-        <path d="M0,72 Q480,42 960,72 T1440,58 L1440,90 L0,90 Z" fill="#091d17" />
+        <path d="M0,58 Q360,18 720,52 T1440,38 L1440,90 L0,90 Z" fill="rgba(224, 242, 254, 0.16)" />
+        <path d="M0,72 Q480,42 960,72 T1440,58 L1440,90 L0,90 Z" fill="#0c1b30" />
       </svg>
     </div>
   );

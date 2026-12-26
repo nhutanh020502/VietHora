@@ -71,7 +71,7 @@ export default function TourDetailClient({ tour: rawTour, relatedTours }: TourDe
             >
               <img
                 src={activeImage}
-                alt={tour.title}
+                alt={tour.imageAlt || tour.title}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
               <span

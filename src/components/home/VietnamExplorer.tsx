@@ -3,7 +3,8 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { TOURS, getLocalizedTour } from '@/data/tours';
+import { getLocalizedTour } from '@/data/tours';
+import { useTours } from '@/lib/tourStore';
 import { useLanguage } from '@/lib/i18n';
 
 interface RegionItem {
@@ -77,12 +78,13 @@ const REGIONS: RegionItem[] = [
 
 export default function VietnamExplorer() {
   const { lang, t } = useLanguage();
+  const { tours } = useTours();
   const [activeId, setActiveId] = useState<RegionItem['id']>('bac');
 
   const activeRegion = REGIONS.find((r) => r.id === activeId) ?? REGIONS[0];
 
   const matchingTours = useMemo(() => {
-    const list = TOURS.filter((tour) =>
+    const list = tours.filter((tour) =>
       activeRegion.keywords.some(
         (kw) =>
           tour.title.toLowerCase().includes(kw.toLowerCase()) ||
@@ -90,7 +92,7 @@ export default function VietnamExplorer() {
       )
     );
     return list.slice(0, 2).map((item) => getLocalizedTour(item, lang));
-  }, [activeRegion, lang]);
+  }, [activeRegion, lang, tours]);
 
   return (
     <section

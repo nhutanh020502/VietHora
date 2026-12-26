@@ -103,6 +103,11 @@ export interface ArticleItem {
   date: string;
   category: 'cam-nang-du-lich' | 'tin-tuc';
   image: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string[];
+  imageAlt?: string;
+  seoImage?: string;
 }
 
 export const ARTICLES: ArticleItem[] = [
@@ -120,6 +125,10 @@ export const ARTICLES: ArticleItem[] = [
     date: '20/11/2026',
     category: 'cam-nang-du-lich',
     image: '/assets/img/phu-quoc.jpg',
+    seoTitle: 'Cẩm Nang Du Lịch Phú Quốc: Đi Tháng Mấy Biển Đẹp Nhất? | VIEHORA',
+    seoDescription:
+      'Kinh nghiệm du lịch Phú Quốc mùa khô tháng 11 – tháng 4: lịch trình cano 4 đảo, cáp treo Hòn Thơm, Bãi Sao và gợi ý tour trọn gói giá tốt.',
+    seoKeywords: ['cẩm nang du lịch phú quốc', 'du lịch phú quốc tháng mấy đẹp', 'tour phú quốc trọn gói', 'cano 4 đảo phú quốc', 'viehora travel'],
   },
   {
     id: 502,
@@ -135,6 +144,10 @@ export const ARTICLES: ArticleItem[] = [
     date: '18/11/2026',
     category: 'cam-nang-du-lich',
     image: '/assets/img/ha-giang.jpg',
+    seoTitle: 'Kinh Nghiệm Du Lịch Hà Giang Mùa Hoa Tam Giác Mạch | VIEHORA TRAVEL',
+    seoDescription:
+      'Hướng dẫn khám phá Hà Giang an toàn: đèo Mã Pí Lèng, sông Nho Quế, cao nguyên đá Đồng Văn và kinh nghiệm chọn tour Hà Giang trọn gói.',
+    seoKeywords: ['du lịch hà giang', 'kinh nghiệm đi hà giang', 'sông nho quế', 'đèo mã pí lèng', 'hoa tam giác mạch hà giang'],
   },
   {
     id: 503,
@@ -150,6 +163,10 @@ export const ARTICLES: ArticleItem[] = [
     date: '15/11/2026',
     category: 'cam-nang-du-lich',
     image: '/assets/img/hoi-an.jpg',
+    seoTitle: 'Lịch Trình 1 Ngày Khám Phá Phố Cổ Hội An & Ẩm Thực | VIEHORA',
+    seoDescription:
+      'Gợi ý lịch trình du lịch Hội An 1 ngày trọn vẹn: Rừng Dừa Bảy Mẫu, Chùa Cầu, thả hoa đăng sông Hoài và thưởng thức Cao Lầu, cơm gà phố Hội.',
+    seoKeywords: ['du lịch hội an', 'lịch trình hội an 1 ngày', 'ẩm thực phố cổ hội an', 'rừng dừa bảy mẫu', 'tour đà nẵng hội an'],
   },
   {
     id: 504,
@@ -165,6 +182,10 @@ export const ARTICLES: ArticleItem[] = [
     date: '10/11/2026',
     category: 'cam-nang-du-lich',
     image: '/assets/img/tay-nguyen.jpg',
+    seoTitle: 'Cẩm Nang Du Lịch Tây Nguyên: Thác Dray Nur, Hồ Tà Đùng & Buôn Mê',
+    seoDescription:
+      'Khám phá Tây Nguyên đại ngàn với thác Dray Nur, hồ Tà Đùng, văn hóa cồng chiêng và hương vị cà phê Buôn Ma Thuột cùng VIEHORA TRAVEL.',
+    seoKeywords: ['du lịch tây nguyên', 'buôn ma thuột', 'hồ tà đùng', 'thác dray nur', 'văn hóa cồng chiêng tây nguyên'],
   },
   {
     id: 601,
@@ -180,6 +201,10 @@ export const ARTICLES: ArticleItem[] = [
     date: '22/11/2026',
     category: 'tin-tuc',
     image: '/assets/img/da-nang.jpg',
+    seoTitle: 'Chùm Tour Du Lịch Tết 2027 Ưu Đãi Đặt Sớm | VIEHORA TRAVEL',
+    seoDescription:
+      'Đặt sớm tour du lịch nội địa Tết 2027 khởi hành từ TP.HCM & Hà Nội với ưu đãi nhóm 4 khách và lịch trình trọn gói chuẩn 4 sao.',
+    seoKeywords: ['tour tết 2027', 'tour du lịch nội địa tết', 'ưu đãi đặt sớm viehora', 'du xuân việt nam'],
   },
   {
     id: 602,
@@ -194,6 +219,10 @@ export const ARTICLES: ArticleItem[] = [
     date: '14/11/2026',
     category: 'tin-tuc',
     image: '/assets/img/hoi-an.jpg',
+    seoTitle: 'Lễ Hội Đèn Lồng Phố Cổ Hội An Mùa Du Lịch Cuối Năm | VIEHORA',
+    seoDescription:
+      'Khám phá không khí lễ hội đèn lồng rực rỡ bên sông Hoài tại Phố Cổ Hội An cùng trải nghiệm văn hóa di sản miền Trung.',
+    seoKeywords: ['lễ hội đèn lồng hội an', 'du lịch hội an cuối năm', 'sông hoài thả hoa đăng', 'di sản miền trung'],
   },
   {
     id: 603,
@@ -208,6 +237,10 @@ export const ARTICLES: ArticleItem[] = [
     date: '09/11/2026',
     category: 'tin-tuc',
     image: '/assets/img/phu-quoc.jpg',
+    seoTitle: 'Tăng Chuyến Bay Nội Địa TP.HCM – Phú Quốc – Đà Nẵng – Hà Nội',
+    seoDescription:
+      'Cập nhật lịch tăng chuyến bay nội địa giờ đẹp cuối tuần giúp đặt vé máy bay và tour du lịch trong nước 3N2Đ, 4N3Đ thuận tiện hơn.',
+    seoKeywords: ['vé máy bay nội địa', 'chuyến bay phú quốc đà nẵng', 'tour cuối tuần 3n2đ', 'viehora travel'],
   },
   {
     id: 604,
@@ -222,6 +255,10 @@ export const ARTICLES: ArticleItem[] = [
     date: '05/11/2026',
     category: 'tin-tuc',
     image: '/assets/img/da-lat.jpg',
+    seoTitle: 'Du Lịch Bền Vững & Trải Nghiệm Văn Hóa Bản Địa Việt Nam 2026',
+    seoDescription:
+      'Tìm hiểu xu hướng du lịch chậm, gần gũi thiên nhiên và bảo tồn văn hóa bản địa Việt Nam được yêu thích nhất năm 2026.',
+    seoKeywords: ['du lịch bền vững việt nam', 'xu hướng du lịch 2026', 'du lịch trải nghiệm văn hóa', 'viehora travel'],
   },
 ];
 
@@ -238,6 +275,7 @@ export const BRAND_INFO = {
   email: 'viehora.travel@gmail.com',
   address: '69/68 Đặng Thùy Trâm, Phường Bình Lợi Trung, TP. Hồ Chí Minh',
   zaloUrl: 'https://zalo.me/0931795135',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61596868471788',
 };
 
 export interface VisaServiceItem {

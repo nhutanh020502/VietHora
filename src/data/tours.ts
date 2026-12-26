@@ -42,6 +42,11 @@ export interface Tour {
   paymentPolicy: string[];
   notes: string[];
   views: number;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string[];
+  imageAlt?: string;
+  seoImage?: string;
 }
 
 interface RawTourSeed {

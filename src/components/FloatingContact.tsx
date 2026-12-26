@@ -39,7 +39,7 @@ export default function FloatingContact() {
     <div className="vh-floating-contact" aria-label="Liên hệ nhanh">
       {/* Messenger */}
       <a
-        href="https://m.me/viehoratravel"
+        href="https://m.me/61596868471788"
         target="_blank"
         rel="noopener noreferrer"
         className="vh-fab vh-fab-messenger"

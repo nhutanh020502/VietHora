@@ -11,6 +11,10 @@ import {
   slugifyVietnamese,
 } from '@/data/tours';
 import { addOrUpdateTour, deleteTourById, useTours } from '@/lib/tourStore';
+import { useArticles } from '@/lib/articleStore';
+import { useSeasonalTheme } from '@/lib/themeStore';
+import ArticleAdminPanel from '@/components/admin/ArticleAdminPanel';
+import SeoFieldsSection from '@/components/admin/SeoFieldsSection';
 
 const PRESET_IMAGES = [
   { label: 'Phú Quốc / Biển đảo', url: '/assets/img/phu-quoc.jpg' },
@@ -27,6 +31,19 @@ function createEmptyItinerary(): TourItineraryDay[] {
 
 export default function AddTourPage() {
   const { tours, hydrated } = useTours();
+  const { articles } = useArticles();
+  const [activeTab, setActiveTab] = useState<'tours' | 'articles'>('tours');
+  const { theme, loaded: themeLoaded, saving: themeSaving, setTheme } = useSeasonalTheme();
+  const [themeError, setThemeError] = useState<string | null>(null);
+
+  const handleSelectSeasonalTheme = async (next: 'none' | 'noel' | 'tet') => {
+    setThemeError(null);
+    try {
+      await setTheme(next);
+    } catch (err) {
+      setThemeError(err instanceof Error ? err.message : 'Không lưu được cài đặt hiệu ứng.');
+    }
+  };
 
   // Form state
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -78,8 +95,43 @@ export default function AddTourPage() {
   const [notes, setNotes] = useState<string[]>([
     'Quý khách mang theo CCCD hoặc Hộ chiếu còn hạn trên 6 tháng.',
   ]);
+  const [customSlug, setCustomSlug] = useState('');
+  const [seoTitle, setSeoTitle] = useState('');
+  const [seoDescription, setSeoDescription] = useState('');
+  const [seoKeywordsText, setSeoKeywordsText] = useState('');
+  const [imageAlt, setImageAlt] = useState('');
+  const [seoImage, setSeoImage] = useState('');
 
   const [savedTourSlug, setSavedTourSlug] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const compressImageFile = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Không đọc được file ảnh'));
+      reader.onload = () => {
+        const src = reader.result as string;
+        const img = new Image();
+        img.onload = () => {
+          const maxWidth = 1280;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(src);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
+      };
+      reader.readAsDataURL(file);
+    });
 
   const resetForm = () => {
     setEditingId(null);
@@ -102,42 +154,54 @@ export default function AddTourPage() {
     setImage('/assets/img/phu-quoc.jpg');
     setGallery(['/assets/img/phu-quoc.jpg']);
     setSummary('');
+    setSummaryEn('');
     setHighlights(['']);
     setItinerary(createEmptyItinerary());
+    setCustomSlug('');
+    setSeoTitle('');
+    setSeoDescription('');
+    setSeoKeywordsText('');
+    setImageAlt('');
+    setSeoImage('');
   };
 
-  const handleUploadMainImage = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleUploadMainImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setImage(reader.result);
-        setGallery((prev) => (prev.includes(reader.result as string) ? prev : [reader.result as string, ...prev]));
-      }
-    };
-    reader.readAsDataURL(file);
+    try {
+      const dataUrl = await compressImageFile(file);
+      setImage(dataUrl);
+      setGallery((prev) => (prev.includes(dataUrl) ? prev : [dataUrl, ...prev]));
+    } catch (err) {
+      console.error(err);
+    }
   };
 
-  const handleUploadGalleryImages = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleUploadGalleryImages = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
-    Array.from(files).forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          setGallery((prev) => [...prev, reader.result as string]);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
+    for (const file of Array.from(files)) {
+      try {
+        const dataUrl = await compressImageFile(file);
+        setGallery((prev) => [...prev, dataUrl]);
+      } catch (err) {
+        console.error(err);
+      }
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
+    setIsSaving(true);
     const id = editingId ?? Date.now();
+    const cleanedCustom = slugifyVietnamese(customSlug);
     const baseSlug = slugifyVietnamese(title) || `tour-${id}`;
-    const slug = editingId ? baseSlug : `${baseSlug}-${String(id).slice(-4)}`;
+    const slug = cleanedCustom || (editingId ? baseSlug : `${baseSlug}-${String(id).slice(-4)}`);
+    const parsedKeywords = seoKeywordsText
+      .split(',')
+      .map((k) => k.trim())
+      .filter(Boolean);
 
     const cleanGallery = gallery.filter((g) => g.trim() !== '');
     const tour: Tour = {
@@ -173,12 +237,33 @@ export default function AddTourPage() {
       paymentPolicy: paymentPolicy.map((s) => s.trim()).filter(Boolean),
       notes: notes.map((s) => s.trim()).filter(Boolean),
       views: 1,
+      seoTitle: seoTitle.trim() || undefined,
+      seoDescription: seoDescription.trim() || undefined,
+      seoKeywords: parsedKeywords.length > 0 ? parsedKeywords : undefined,
+      imageAlt: imageAlt.trim() || undefined,
+      seoImage: seoImage.trim() || undefined,
     };
 
-    addOrUpdateTour(tour);
-    setSavedTourSlug(tour.slug);
-    resetForm();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      await addOrUpdateTour(tour);
+      setSavedTourSlug(tour.slug);
+      resetForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Lỗi khi lưu tour lên máy chủ.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDeleteTour = async (id: number) => {
+    if (!window.confirm('Bạn chắc chắn muốn xóa tour này khỏi hệ thống?')) return;
+    setErrorMsg(null);
+    try {
+      await deleteTourById(id);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Lỗi khi xóa tour.');
+    }
   };
 
   const handleEditTour = (tour: Tour) => {
@@ -208,6 +293,12 @@ export default function AddTourPage() {
     setChildPolicy(tour.childPolicy.length ? tour.childPolicy : ['']);
     setPaymentPolicy(tour.paymentPolicy.length ? tour.paymentPolicy : ['']);
     setNotes(tour.notes.length ? tour.notes : ['']);
+    setCustomSlug(tour.slug);
+    setSeoTitle(tour.seoTitle ?? '');
+    setSeoDescription(tour.seoDescription ?? '');
+    setSeoKeywordsText(tour.seoKeywords ? tour.seoKeywords.join(', ') : '');
+    setImageAlt(tour.imageAlt ?? '');
+    setSeoImage(tour.seoImage ?? '');
     setSavedTourSlug(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -285,6 +376,136 @@ export default function AddTourPage() {
         </div>
       </div>
 
+      {/* Cài đặt Hiệu ứng Mùa Lễ Hội (Lưu trực tiếp trên Supabase DB) */}
+      <section
+        style={{
+          background: 'var(--white)',
+          border: '1px solid var(--border)',
+          borderRadius: '14px',
+          padding: '18px 22px',
+          marginBottom: '24px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '16px',
+          boxShadow: '0 6px 20px rgba(20, 44, 76, 0.05)',
+        }}
+      >
+        <div>
+          <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', color: '#a7833e', textTransform: 'uppercase' }}>
+            CÀI ĐẶT GIAO DIỆN MÙA LỄ HỘI (LƯU TRÊN DATABASE)
+          </div>
+          <div style={{ fontSize: '16px', fontWeight: 700, color: 'var(--navy)', marginTop: '4px' }}>
+            ✨ Hiệu ứng theo mùa toàn Website
+          </div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '2px' }}>
+            Chọn giao diện Mặc định, Giáng Sinh (tuyết rơi) hoặc Tết Việt Nam (hoa mai, hoa đào, bao lì xì, đèn lồng).
+          </div>
+          {themeError && (
+            <div style={{ fontSize: '12.5px', color: '#b91c1c', fontWeight: 600, marginTop: '6px' }}>
+              ⚠️ {themeError}
+            </div>
+          )}
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          {(
+            [
+              { id: 'none', label: '✨ Mặc định' },
+              { id: 'noel', label: '❄️ Giáng Sinh' },
+              { id: 'tet', label: '🌸 Tết & Mùa Xuân' },
+            ] as const
+          ).map((opt) => {
+            const active = theme === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                disabled={!themeLoaded || themeSaving}
+                onClick={() => handleSelectSeasonalTheme(opt.id)}
+                style={{
+                  border: active
+                    ? opt.id === 'tet'
+                      ? '1.5px solid #b91c1c'
+                      : '1.5px solid var(--navy)'
+                    : '1px solid var(--border)',
+                  background: active
+                    ? opt.id === 'tet'
+                      ? 'linear-gradient(135deg, #dc2626, #991b1b)'
+                      : 'var(--navy)'
+                    : '#f8fafc',
+                  color: active ? '#ffffff' : 'var(--navy)',
+                  borderRadius: '999px',
+                  padding: '8px 15px',
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  cursor: !themeLoaded || themeSaving ? 'not-allowed' : 'pointer',
+                  opacity: !themeLoaded || themeSaving ? 0.65 : 1,
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+          {themeSaving && (
+            <span style={{ fontSize: '12px', color: '#a7833e', fontWeight: 700 }}>Đang lưu...</span>
+          )}
+        </div>
+      </section>
+
+      {/* Admin Tab Switcher: Quản lý Tour | Quản lý Cẩm Nang */}
+      <div
+        style={{
+          display: 'flex',
+          gap: '10px',
+          flexWrap: 'wrap',
+          marginBottom: '24px',
+          borderBottom: '1px solid var(--border)',
+          paddingBottom: '14px',
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setActiveTab('tours')}
+          style={{
+            border: activeTab === 'tours' ? '1.5px solid var(--navy)' : '1px solid var(--border)',
+            background: activeTab === 'tours' ? 'var(--navy)' : '#ffffff',
+            color: activeTab === 'tours' ? '#ffffff' : 'var(--navy)',
+            borderRadius: '999px',
+            padding: '10px 20px',
+            fontSize: '13.5px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            transition: 'all 0.2s ease',
+          }}
+        >
+          🗺️ Quản lý Tour ({hydrated ? tours.length : 0})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('articles')}
+          style={{
+            border: activeTab === 'articles' ? '1.5px solid var(--navy)' : '1px solid var(--border)',
+            background: activeTab === 'articles' ? 'var(--navy)' : '#ffffff',
+            color: activeTab === 'articles' ? '#ffffff' : 'var(--navy)',
+            borderRadius: '999px',
+            padding: '10px 20px',
+            fontSize: '13.5px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            transition: 'all 0.2s ease',
+          }}
+        >
+          📖 Quản lý Cẩm Nang ({articles.length})
+        </button>
+      </div>
+
+      {activeTab === 'articles' ? (
+        <ArticleAdminPanel />
+      ) : (
+        <>
       {savedTourSlug && (
         <div
           style={{
@@ -757,8 +978,52 @@ export default function AddTourPage() {
           {renderStringListEditor('Thanh Toán & Hủy Tour', paymentPolicy, setPaymentPolicy, 'Điều khoản thanh toán...')}
           {renderStringListEditor('Lưu Ý Quan Trọng', notes, setNotes, 'Lưu ý khi đi tour...')}
 
-          <button type="submit" className="vh-btn-gold" style={{ padding: '15px 24px', fontSize: '15px' }}>
-            {editingId ? 'Lưu Cập Nhật Tour ↗' : 'Đăng Tour Lên Website ↗'}
+          <SeoFieldsSection
+            urlPrefix="/tour/"
+            sourceTitle={title}
+            sourceDescription={summary}
+            sourceImage={image}
+            slug={customSlug}
+            onSlugChange={setCustomSlug}
+            seoTitle={seoTitle}
+            onSeoTitleChange={setSeoTitle}
+            seoDescription={seoDescription}
+            onSeoDescriptionChange={setSeoDescription}
+            seoKeywordsText={seoKeywordsText}
+            onSeoKeywordsTextChange={setSeoKeywordsText}
+            imageAlt={imageAlt}
+            onImageAltChange={setImageAlt}
+            seoImage={seoImage}
+            onSeoImageChange={setSeoImage}
+          />
+
+          {errorMsg && (
+            <div
+              style={{
+                background: '#fee2e2',
+                border: '1px solid #fca5a5',
+                color: '#991b1b',
+                borderRadius: '10px',
+                padding: '12px 16px',
+                fontSize: '14px',
+                fontWeight: 600,
+              }}
+            >
+              ⚠️ {errorMsg}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={isSaving}
+            className="vh-btn-gold"
+            style={{ padding: '15px 24px', fontSize: '15px', opacity: isSaving ? 0.7 : 1 }}
+          >
+            {isSaving
+              ? 'Đang lưu lên cơ sở dữ liệu...'
+              : editingId
+              ? 'Lưu Cập Nhật Tour ↗'
+              : 'Đăng Tour Lên Website ↗'}
           </button>
         </form>
 
@@ -839,7 +1104,7 @@ export default function AddTourPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => deleteTourById(t.id)}
+                        onClick={() => handleDeleteTour(t.id)}
                         style={{
                           background: '#fee2e2',
                           color: '#b91c1c',
@@ -861,6 +1126,8 @@ export default function AddTourPage() {
           </div>
         </aside>
       </div>
+        </>
+      )}
     </main>
   );
 }

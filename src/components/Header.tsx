@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { BRAND_INFO } from '@/data/content';
-import { ACTIVE_SEASONAL_THEME } from '@/config/seasonalTheme';
+import { useSeasonalTheme } from '@/lib/themeStore';
 import { useLanguage } from '@/lib/i18n';
 
 export default function Header() {
@@ -14,6 +14,7 @@ export default function Header() {
   const phoneMenuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const { lang, setLang, t: rawT } = useLanguage();
+  const { theme } = useSeasonalTheme();
   const closeMenu = () => setMobileOpen(false);
 
   useEffect(() => {
@@ -39,6 +40,7 @@ export default function Header() {
   }, [phoneMenuOpen]);
 
   const activeLang = hydrated ? lang : 'vi';
+  const activeTheme = hydrated ? theme : 'none';
   const t = (vi: string, en: string) => (hydrated ? rawT(vi, en) : vi);
 
   const navItems = (
@@ -119,7 +121,7 @@ export default function Header() {
             boxShadow: '0 2px 8px rgba(0, 0, 0, 0.14)',
           }}
         >
-          {ACTIVE_SEASONAL_THEME === 'noel' && (
+          {activeTheme === 'noel' && (
             <svg
               className="vh-logo-santa-hat"
               viewBox="0 0 48 40"
@@ -130,6 +132,25 @@ export default function Header() {
               <path d="M8 29 C10 14 23 5 39 10 C32 14 33 23 35 29 Z" fill="#b91c1c" />
               <circle cx="40" cy="11" r="4.8" fill="#ffffff" />
               <rect x="4" y="27" width="34" height="8" rx="4" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1" />
+            </svg>
+          )}
+          {activeTheme === 'tet' && (
+            <svg
+              className="vh-logo-santa-hat"
+              viewBox="0 0 36 36"
+              width="28"
+              height="28"
+              aria-hidden="true"
+              style={{ top: '-10px', left: '-10px', transform: 'rotate(-8deg)' }}
+            >
+              <g transform="translate(18,18)">
+                <ellipse cx="0" cy="-9" rx="5" ry="7" fill="#facc15" stroke="#b45309" strokeWidth="0.8" />
+                <ellipse cx="0" cy="-9" rx="5" ry="7" fill="#fde047" stroke="#b45309" strokeWidth="0.8" transform="rotate(72)" />
+                <ellipse cx="0" cy="-9" rx="5" ry="7" fill="#facc15" stroke="#b45309" strokeWidth="0.8" transform="rotate(144)" />
+                <ellipse cx="0" cy="-9" rx="5" ry="7" fill="#fde047" stroke="#b45309" strokeWidth="0.8" transform="rotate(216)" />
+                <ellipse cx="0" cy="-9" rx="5" ry="7" fill="#facc15" stroke="#b45309" strokeWidth="0.8" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="3.4" fill="#dc2626" />
+              </g>
             </svg>
           )}
           <img

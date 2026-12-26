@@ -3,12 +3,14 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { TOURS, getLocalizedTour } from '@/data/tours';
+import { getLocalizedTour } from '@/data/tours';
+import { useTours } from '@/lib/tourStore';
 import { useLanguage } from '@/lib/i18n';
 
 export default function HeroSection() {
   const router = useRouter();
   const { lang, t } = useLanguage();
+  const { tours } = useTours();
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
 
@@ -34,7 +36,7 @@ export default function HeroSection() {
   const instantMatches = useMemo(() => {
     const keyword = q.trim().toLowerCase();
     if (!keyword) return [];
-    return TOURS.filter(
+    return tours.filter(
       (tour) =>
         tour.title.toLowerCase().includes(keyword) ||
         (tour.titleEn && tour.titleEn.toLowerCase().includes(keyword)) ||
@@ -43,7 +45,7 @@ export default function HeroSection() {
     )
       .slice(0, 5)
       .map((tour) => getLocalizedTour(tour, lang));
-  }, [q, lang]);
+  }, [q, lang, tours]);
 
   const quickChips = [
     { label: t('🏔️ Hà Giang – Sapa', '🏔️ Ha Giang – Sapa'), href: '/tim-kiem?q=H%C3%A0+Giang' },

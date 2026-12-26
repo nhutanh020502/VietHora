@@ -1,32 +1,30 @@
 'use client';
 
-import { useState } from 'react';
-import { ACTIVE_SEASONAL_THEME } from '@/config/seasonalTheme';
-import NoelSnowAndSparkles, { type SnowMode } from './noel/NoelSnowAndSparkles';
-import NoelInteractiveCorner from './noel/NoelInteractiveCorner';
+import { useSeasonalTheme } from '@/lib/themeStore';
+import NoelSnowAndSparkles from './noel/NoelSnowAndSparkles';
+import NoelCornerDecor from './noel/NoelCornerDecor';
+import TetPetalsAndSparkles from './tet/TetPetalsAndSparkles';
+import TetCornerDecor from './tet/TetCornerDecor';
 
 export default function SeasonalOverlay({ slot = 'global' }: { slot?: 'global' | 'below-header' }) {
-  const [snowMode, setSnowMode] = useState<SnowMode>('normal');
+  const { theme } = useSeasonalTheme();
 
-  if (ACTIVE_SEASONAL_THEME === 'none') {
+  if (theme === 'none') {
     return null;
   }
 
-  if (ACTIVE_SEASONAL_THEME === 'noel') {
+  if (theme === 'noel') {
     if (slot === 'below-header') {
-      return null;
+      return <NoelCornerDecor />;
     }
+    return <NoelSnowAndSparkles snowMode="normal" />;
+  }
 
-    const cycleSnowMode = () => {
-      setSnowMode((prev) => (prev === 'normal' ? 'blizzard' : prev === 'blizzard' ? 'off' : 'normal'));
-    };
-
-    return (
-      <>
-        <NoelSnowAndSparkles snowMode={snowMode} />
-        <NoelInteractiveCorner snowMode={snowMode} onCycleSnowMode={cycleSnowMode} />
-      </>
-    );
+  if (theme === 'tet') {
+    if (slot === 'below-header') {
+      return <TetCornerDecor />;
+    }
+    return <TetPetalsAndSparkles petalMode="normal" />;
   }
 
   return null;

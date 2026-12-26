@@ -9,23 +9,38 @@ interface NoelSnowAndSparklesProps {
   snowMode: SnowMode;
 }
 
-const CRYSTAL_SVG = encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <g stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" fill="none">
-    <path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1L6.1 25.9"/>
-    <path d="M12.5 5.5L16 9l3.5-3.5M12.5 26.5L16 23l3.5 3.5M5.5 12.5L9 16l-3.5 3.5M26.5 12.5L23 16l3.5 3.5"/>
+// High-contrast 6-point glacier snowflake (visible on both light and dark surfaces)
+const CRISP_SNOW_1 = encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <g stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.55">
+    <path d="M18 3v30M3 18h30M7.4 7.4l21.2 21.2M28.6 7.4L7.4 28.6"/>
+    <path d="M13.5 6.5L18 11l4.5-4.5M13.5 29.5L18 25l4.5 4.5M6.5 13.5L11 18l-4.5 4.5M29.5 13.5L25 18l4.5 4.5"/>
   </g>
+  <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M18 3v30M3 18h30M7.4 7.4l21.2 21.2M28.6 7.4L7.4 28.6"/>
+    <path d="M13.5 6.5L18 11l4.5-4.5M13.5 29.5L18 25l4.5 4.5M6.5 13.5L11 18l-4.5 4.5M29.5 13.5L25 18l4.5 4.5"/>
+  </g>
+  <circle cx="18" cy="18" r="2.2" fill="#e0f2fe" stroke="#2563eb" stroke-width="0.9"/>
 </svg>
 `);
 
-const ICY_CRYSTAL_SVG = encodeURIComponent(`
+// Detailed frosty blue snowflake crystal
+const CRISP_SNOW_2 = encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <g stroke="#7cc0f5" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.85">
+  <g stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.62">
     <path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8L6.8 25.2"/>
   </g>
-  <g stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" fill="none">
+  <g stroke="#e0f2fe" stroke-width="1.3" stroke-linecap="round" fill="none">
     <path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8L6.8 25.2"/>
   </g>
+  <polygon points="16,11 20,16 16,21 12,16" fill="#93c5fd" opacity="0.85"/>
+</svg>
+`);
+
+// Soft icy snow orb with clear blue rim
+const SNOW_ORB = encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <circle cx="10" cy="10" r="6.5" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8" opacity="0.9"/>
 </svg>
 `);
 
@@ -40,7 +55,7 @@ interface Sparkle {
   color: string;
 }
 
-const SPARKLE_COLORS = ['#fbbf24', '#fde68a', '#f87171', '#60a5fa', '#34d399'];
+const SPARKLE_COLORS = ['#3b82f6', '#60a5fa', '#93c5fd', '#1d4ed8', '#e0f2fe'];
 
 export default function NoelSnowAndSparkles({ snowMode }: NoelSnowAndSparklesProps) {
   const [mounted, setMounted] = useState(false);
@@ -53,13 +68,15 @@ export default function NoelSnowAndSparkles({ snowMode }: NoelSnowAndSparklesPro
   const snowflakeImages = useMemo(() => {
     if (!mounted) return undefined;
     const img1 = new Image();
-    img1.src = `data:image/svg+xml;utf8,${CRYSTAL_SVG}`;
+    img1.src = `data:image/svg+xml;utf8,${CRISP_SNOW_1}`;
     const img2 = new Image();
-    img2.src = `data:image/svg+xml;utf8,${ICY_CRYSTAL_SVG}`;
-    return [img1, img2];
+    img2.src = `data:image/svg+xml;utf8,${CRISP_SNOW_2}`;
+    const orb = new Image();
+    orb.src = `data:image/svg+xml;utf8,${SNOW_ORB}`;
+    return [img1, img2, orb, img1];
   }, [mounted]);
 
-  // Smooth golden/festive cursor magic trail
+  // Crisp icy-blue cursor sparkle trail
   useEffect(() => {
     if (!mounted) return;
     const canvas = canvasRef.current;
@@ -81,9 +98,9 @@ export default function NoelSnowAndSparkles({ snowMode }: NoelSnowAndSparklesPro
         sparkles.push({
           x: e.clientX + (Math.random() - 0.5) * 10,
           y: e.clientY + (Math.random() - 0.5) * 10,
-          vx: (Math.random() - 0.5) * 1.2,
-          vy: Math.random() * 1.0 + 0.35,
-          size: Math.random() * 3.8 + 2.2,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: Math.random() * 0.9 + 0.3,
+          size: Math.random() * 3.8 + 2.4,
           life: 0,
           maxLife: 32,
           color: SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)],
@@ -151,11 +168,11 @@ export default function NoelSnowAndSparkles({ snowMode }: NoelSnowAndSparklesPro
     <>
       {snowMode !== 'off' && (
         <Snowfall
-          snowflakeCount={snowMode === 'blizzard' ? 240 : 100}
+          snowflakeCount={snowMode === 'blizzard' ? 220 : 125}
           images={snowflakeImages}
-          radius={snowMode === 'blizzard' ? [8, 22] : [7, 18]}
-          speed={snowMode === 'blizzard' ? [1.6, 4.0] : [0.7, 2.2]}
-          wind={snowMode === 'blizzard' ? [1.5, 4.2] : [-0.5, 1.6]}
+          radius={snowMode === 'blizzard' ? [12, 26] : [11, 24]}
+          speed={snowMode === 'blizzard' ? [1.5, 3.6] : [0.75, 2.1]}
+          wind={snowMode === 'blizzard' ? [1.2, 3.4] : [-0.4, 1.4]}
           rotationSpeed={[-1.2, 1.2]}
           style={{
             position: 'fixed',

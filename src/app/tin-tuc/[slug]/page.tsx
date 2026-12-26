@@ -1,55 +1,100 @@
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { ARTICLES } from '@/data/content';
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { fetchArticleBySlugFromDb } from '@/lib/supabaseServer';
+import ArticlePageClient from './ArticlePageClient';
 
-export function generateStaticParams() {
-  return ARTICLES.map((a) => ({ slug: a.slug }));
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await fetchArticleBySlugFromDb(slug);
+
+  if (!article) {
+    return {
+      title: 'Cẩm nang du lịch | VIEHORA TRAVEL',
+      description: 'Cẩm nang kinh nghiệm khám phá Việt Nam từ VIEHORA TRAVEL.',
+    };
+  }
+
+  const title = article.seoTitle || `${article.title} | VIEHORA TRAVEL`;
+  const description = article.seoDescription || article.excerpt;
+  const keywords = article.seoKeywords && article.seoKeywords.length > 0
+    ? article.seoKeywords
+    : ['cẩm nang du lịch', 'du lịch Việt Nam', 'VIEHORA TRAVEL', article.title];
+
+  const shareImage = article.seoImage || article.image;
+  const imgAlt = article.imageAlt || article.title;
+  const ogImages = shareImage && !shareImage.startsWith('data:') ? [{ url: shareImage, alt: imgAlt }] : undefined;
+
+  return {
+    title,
+    description,
+    keywords,
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+      images: ogImages,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ogImages?.map((i) => i.url),
+    },
+  };
 }
 
-export default async function ArticleDetailPage({
+async function ArticleJsonLd({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = await fetchArticleBySlugFromDb(slug);
+  if (!article) return null;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.seoTitle || article.title,
+    description: article.seoDescription || article.excerpt,
+    author: {
+      '@type': 'Organization',
+      name: article.author || 'VIEHORA TRAVEL',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'VIEHORA TRAVEL',
+    },
+    keywords: article.seoKeywords?.join(', '),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
+export default function ArticleDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
-  const article = ARTICLES.find((a) => a.slug === slug);
-
-  if (!article) {
-    notFound();
-  }
-
   return (
-    <main className="container" style={{ maxWidth: '900px', paddingTop: '36px', paddingBottom: '64px' }}>
-      <nav style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '18px', display: 'flex', gap: '8px' }}>
-        <Link href="/" style={{ color: 'var(--navy)', fontWeight: 700 }}>
-          Trang chủ
-        </Link>
-        <span>/</span>
-        <Link href="/tin-tuc" style={{ color: 'var(--navy)', fontWeight: 700 }}>
-          Tin tức &amp; Cẩm nang
-        </Link>
-      </nav>
-
-      <article style={{ background: 'var(--white)', borderRadius: '16px', padding: '32px', border: '1px solid var(--border)' }}>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 600, color: 'var(--navy)', lineHeight: 1.35, margin: '0 0 12px' }}>
-          {article.title}
-        </h1>
-        <div style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '20px' }}>
-          Đăng bởi <strong>{article.author}</strong> · {article.date}
-        </div>
-
-        <div style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '24px' }}>
-          <img src={article.image} alt={article.title} style={{ width: '100%', maxHeight: '420px', objectFit: 'cover' }} />
-        </div>
-
-        <div style={{ fontSize: '16px', color: 'var(--ink)', lineHeight: 1.8, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {article.content.map((paragraph, i) => (
-            <p key={i} style={{ margin: 0 }}>
-              {paragraph}
-            </p>
-          ))}
-        </div>
-      </article>
-    </main>
+    <>
+      <Suspense fallback={null}>
+        <ArticleJsonLd params={params} />
+      </Suspense>
+      <Suspense
+        fallback={
+          <main className="container" style={{ maxWidth: '860px', padding: '64px 0', textAlign: 'center', color: 'var(--muted)' }}>
+            Đang tải bài viết...
+          </main>
+        }
+      >
+        <ArticlePageClient />
+      </Suspense>
+    </>
   );
 }
