@@ -3,7 +3,7 @@ import FavoriteDestinations from '@/components/home/FavoriteDestinations';
 import TourSection from '@/components/home/TourSection';
 import VietnamExplorer from '@/components/home/VietnamExplorer';
 import WhyChooseSection from '@/components/home/WhyChooseSection';
-import TestimonialsSection from '@/components/home/TestimonialsSection';
+import BookingProcessSection from '@/components/home/BookingProcessSection';
 import BlogAndNewsSection from '@/components/home/BlogAndNewsSection';
 import WaveBackdrop from '@/components/WaveBackdrop';
 
@@ -31,11 +31,11 @@ export default function HomePage() {
 
       <WhyChooseSection />
 
-      {/* Band 2: Testimonials & Travel Guide with flowing wave ribbons */}
+      {/* Band 2: Booking Process & Travel Guide with flowing wave ribbons */}
       <div style={{ position: 'relative', overflow: 'hidden' }}>
         <WaveBackdrop variant="blue" />
         <main className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <TestimonialsSection />
+          <BookingProcessSection />
           <BlogAndNewsSection />
         </main>
       </div>
