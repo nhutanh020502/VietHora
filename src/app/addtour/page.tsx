@@ -15,6 +15,7 @@ import { useArticles } from '@/lib/articleStore';
 import { useSeasonalTheme } from '@/lib/themeStore';
 import ArticleAdminPanel from '@/components/admin/ArticleAdminPanel';
 import SeoFieldsSection from '@/components/admin/SeoFieldsSection';
+import AdminAuthGate from '@/components/admin/AdminAuthGate';
 
 const PRESET_IMAGES = [
   { label: 'Phú Quốc / Biển đảo', url: '/assets/img/phu-quoc.jpg' },
@@ -29,7 +30,15 @@ function createEmptyItinerary(): TourItineraryDay[] {
   return [{ day: 'Ngày 1', title: '', description: '' }];
 }
 
-export default function AddTourPage() {
+function AddTourDashboard({
+  username,
+  rememberMe,
+  logout,
+}: {
+  username: string;
+  rememberMe: boolean;
+  logout: () => Promise<void>;
+}) {
   const { tours, hydrated } = useTours();
   const { articles } = useArticles();
   const [activeTab, setActiveTab] = useState<'tours' | 'articles'>('tours');
@@ -364,7 +373,19 @@ export default function AddTourPage() {
             {editingId ? 'Chỉnh sửa' : 'Đăng bán'} <em>Tour Du Lịch Mới</em>
           </h1>
         </div>
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <span
+            style={{
+              fontSize: '12px',
+              fontWeight: 700,
+              color: 'var(--navy)',
+              background: '#e0f2fe',
+              padding: '7px 12px',
+              borderRadius: '999px',
+            }}
+          >
+            👤 {username} ({rememberMe ? '30 ngày' : 'Phiên tạm'})
+          </span>
           {editingId && (
             <button type="button" onClick={resetForm} className="vh-btn-navy-outline">
               Hủy sửa
@@ -373,6 +394,22 @@ export default function AddTourPage() {
           <Link href="/" className="vh-btn-navy-outline">
             &larr; Xem Trang Chủ
           </Link>
+          <button
+            type="button"
+            onClick={logout}
+            style={{
+              border: '1px solid #fca5a5',
+              background: '#fee2e2',
+              color: '#991b1b',
+              borderRadius: '999px',
+              padding: '9px 15px',
+              fontSize: '12px',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            Đăng xuất
+          </button>
         </div>
       </div>
 
@@ -1129,5 +1166,15 @@ export default function AddTourPage() {
         </>
       )}
     </main>
+  );
+}
+
+export default function AddTourPage() {
+  return (
+    <AdminAuthGate>
+      {({ username, rememberMe, logout }) => (
+        <AddTourDashboard username={username} rememberMe={rememberMe} logout={logout} />
+      )}
+    </AdminAuthGate>
   );
 }

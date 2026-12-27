@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isAdminRequest } from '@/lib/adminAuth';
 import { deleteTourInDb, fetchAllToursFromDb } from '@/lib/supabaseServer';
 
 export async function DELETE(
-  _request: NextRequest,
+  request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ error: 'Vui lòng đăng nhập tài khoản quản trị.' }, { status: 401 });
+  }
   try {
     const { id } = await context.params;
     const numericId = Number(id);

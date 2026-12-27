@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ArticleItem } from '@/data/content';
+import { isAdminRequest } from '@/lib/adminAuth';
 import { fetchAllArticlesFromDb, upsertArticleInDb } from '@/lib/supabaseServer';
 
 export async function GET() {
@@ -22,6 +23,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ error: 'Vui lòng đăng nhập tài khoản quản trị.' }, { status: 401 });
+  }
   try {
     const body = (await request.json()) as ArticleItem;
     if (!body || !body.id || !body.slug || !body.title) {
