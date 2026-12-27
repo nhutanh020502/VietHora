@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -153,9 +154,12 @@ export default function Header() {
               </g>
             </svg>
           )}
-          <img
+          <Image
             src="/assets/img/viehora-logo.jpg"
             alt="VIEHORA TRAVEL Logo"
+            width={63}
+            height={42}
+            priority
             style={{
               height: '42px',
               width: 'auto',

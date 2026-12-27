@@ -12,7 +12,7 @@ export default function TestimonialsSection() {
     <section className="vh-section">
       <div className="vh-section-header">
         <div>
-          <p className="vh-eyebrow" style={{ color: '#a7833e', marginBottom: '6px' }}>
+          <p className="vh-eyebrow" style={{ color: '#7c5d1f', marginBottom: '6px' }}>
             {t('CẢM NHẬN THỰC TẾ', 'GUEST STORIES')}
           </p>
           <h2 className="vh-section-title">

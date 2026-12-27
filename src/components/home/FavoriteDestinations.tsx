@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FAVORITE_DESTINATIONS } from '@/data/content';
@@ -11,7 +12,7 @@ export default function FavoriteDestinations() {
   return (
     <section className="fav-dest-sec">
       <div className="snt-section-header">
-        <p className="vh-eyebrow" style={{ color: '#a7833e', marginBottom: '6px' }}>
+        <p className="vh-eyebrow" style={{ color: '#7c5d1f', marginBottom: '6px' }}>
           {t('ĐIỂM ĐẾN ĐANG CHỜ BẠN', 'DESTINATIONS AWAITING YOU')}
         </p>
         <h2 className="vh-section-title">
@@ -40,7 +41,14 @@ export default function FavoriteDestinations() {
               className="fav-dest-card"
             >
               <div className="fav-dest-oval-wrap">
-                <img src={dest.img} alt={dest.name} width={192} height={340} loading="lazy" />
+                <Image
+                  src={dest.img}
+                  alt={dest.name}
+                  width={192}
+                  height={340}
+                  sizes="(max-width: 680px) 45vw, 192px"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
               </div>
               <div className="fav-dest-name-below">{dest.name}</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>{dest.subtitle}</div>

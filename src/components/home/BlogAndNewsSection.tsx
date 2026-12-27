@@ -18,7 +18,7 @@ export default function BlogAndNewsSection() {
     <section className="vh-section" style={{ paddingBottom: '72px' }}>
       <div className="vh-section-header">
         <div>
-          <p className="vh-eyebrow" style={{ color: '#a7833e', marginBottom: '6px' }}>
+          <p className="vh-eyebrow" style={{ color: '#7c5d1f', marginBottom: '6px' }}>
             {t('VIEHORA JOURNAL · CẨM NANG DU LỊCH', 'VIEHORA JOURNAL · TRAVEL GUIDE')}
           </p>
           <h2 className="vh-section-title">
@@ -64,7 +64,10 @@ export default function BlogAndNewsSection() {
             <img
               src={lead.image}
               alt={lead.title}
+              width={640}
+              height={420}
               loading="lazy"
+              decoding="async"
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             />
             <div
@@ -170,13 +173,16 @@ export default function BlogAndNewsSection() {
                 <img
                   src={post.image}
                   alt={post.title}
+                  width={124}
+                  height={106}
                   loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
               </Link>
 
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#a7833e', marginBottom: '5px' }}>
+                <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#7c5d1f', marginBottom: '5px' }}>
                   {post.date} · {estimateReadingMinutes(post.content)} {t('phút đọc', 'min')}
                 </div>
                 <h3

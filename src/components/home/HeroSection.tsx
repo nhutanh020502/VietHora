@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { getLocalizedTour } from '@/data/tours';
@@ -76,11 +77,17 @@ export default function HeroSection() {
             boxShadow: '0 20px 48px rgba(20, 44, 76, 0.12)',
             border: '1px solid #e2e8f0',
             background: '#ffffff',
+            aspectRatio: '1600 / 595',
           }}
         >
-          <img
+          <Image
             src="/assets/img/viehora-banner.jpg"
             alt="VIEHORA TRAVEL — Chuyên phục vụ các tour du lịch nội địa"
+            width={1600}
+            height={595}
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 1280px) 100vw, 1240px"
             style={{
               width: '100%',
               height: 'auto',

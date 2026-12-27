@@ -13,7 +13,7 @@ export default function TourCard({ tour: rawTour }: { tour: Tour }) {
     <article className="vh-tour-card">
       <div className="vh-tour-photo">
         <Link href={detailHref} aria-label={tour.title} style={{ display: 'block', width: '100%', height: '100%' }}>
-          <img src={tour.image} alt={tour.imageAlt || tour.title} loading="lazy" />
+          <img src={tour.image} alt={tour.imageAlt || tour.title} width={400} height={260} loading="lazy" decoding="async" />
         </Link>
         {tour.badgeText && <span className="vh-tour-badge-pill">{tour.badgeText}</span>}
       </div>

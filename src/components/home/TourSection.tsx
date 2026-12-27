@@ -29,7 +29,7 @@ export default function TourSection({
     <section className="vh-section">
       <div className="vh-section-header">
         <div>
-          <p className="vh-eyebrow" style={{ color: '#a7833e', marginBottom: '6px' }}>
+          <p className="vh-eyebrow" style={{ color: '#7c5d1f', marginBottom: '6px' }}>
             {t(eyebrow, 'EXPLORE VIETNAM')}
           </p>
           <h2 className="vh-section-title">
@@ -42,7 +42,7 @@ export default function TourSection({
       </div>
 
       {!hydrated ? (
-        <div style={{ padding: '24px', color: 'var(--muted)', fontSize: '14px' }}>
+        <div style={{ padding: '24px', color: 'var(--muted)', fontSize: '14px', minHeight: '480px' }}>
           {t('Đang tải danh sách tour...', 'Loading tours...')}
         </div>
       ) : filtered.length > 0 ? (

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { BRAND_INFO } from '@/data/content';
 import { useSeasonalTheme } from '@/lib/themeStore';
@@ -37,9 +38,11 @@ export default function Footer() {
               aria-label="VIEHORA TRAVEL"
               style={{ display: 'inline-block', marginBottom: '16px', background: '#ffffff', padding: '8px 14px', borderRadius: '10px' }}
             >
-              <img
+              <Image
                 src="/assets/img/viehora-logo.jpg"
                 alt="VIEHORA TRAVEL Logo"
+                width={87}
+                height={58}
                 style={{ height: '58px', width: 'auto', objectFit: 'contain' }}
               />
             </Link>
@@ -155,9 +158,12 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 style={{ display: 'block', position: 'relative', height: '104px', overflow: 'hidden' }}
               >
-                <img
+                <Image
                   src="/assets/img/viehora-banner.jpg"
                   alt="Fanpage VIEHORA TRAVEL Cover"
+                  width={340}
+                  height={126}
+                  sizes="340px"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
                 <div
@@ -177,12 +183,12 @@ export default function Footer() {
                     gap: '4px',
                     padding: '3px 8px',
                     borderRadius: '999px',
-                    background: '#1877f2',
+                    background: '#1158b8',
                     color: '#ffffff',
                     fontSize: '10px',
                     fontWeight: 700,
                     letterSpacing: '0.03em',
-                    boxShadow: '0 2px 8px rgba(24, 119, 242, 0.45)',
+                    boxShadow: '0 2px 8px rgba(17, 88, 184, 0.45)',
                   }}
                 >
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -213,9 +219,11 @@ export default function Footer() {
                       justifyContent: 'center',
                     }}
                   >
-                    <img
+                    <Image
                       src="/assets/img/viehora-logo.jpg"
                       alt="VIEHORA TRAVEL Avatar"
+                      width={46}
+                      height={46}
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
                   </a>
@@ -266,7 +274,7 @@ export default function Footer() {
                       gap: '6px',
                       padding: '8px 10px',
                       borderRadius: '8px',
-                      background: '#1877f2',
+                      background: '#1158b8',
                       color: '#ffffff',
                       fontSize: '12px',
                       fontWeight: 700,
